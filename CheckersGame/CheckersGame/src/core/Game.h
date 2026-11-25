@@ -1,6 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "../visuals/Board.h"
+#include "../model/CheckersModel.h"
 #include "../visuals/CheckersView.h"
 
 class Game
@@ -22,6 +22,6 @@ private:
 private:
 	sf::RenderWindow window_;
 
-	Board board_;
+	CheckersModel model_;
 	CheckersView view_;
 };

@@ -1,7 +1,7 @@
-#include "Board.h"
+#include "CheckersModel.h"
 #include <iostream>
 
-void Board::Init()
+void CheckersModel::Init()
 {
 	for (size_t row = 0; row < 8; row++)
 	{
@@ -32,7 +32,7 @@ void Board::Init()
 	std::cout << std::endl;
 }
 
-const BoardState& Board::GetBoard() const
+const BoardState& CheckersModel::GetBoard() const
 {
 	return board_state_;
 }

@@ -12,6 +12,7 @@ CheckersView::CheckersView() :
 
 void CheckersView::Load()
 {
+	// Load background texture
 	if (!TX_bg_.loadFromFile("assets/gfx/Board.png"))
 	{
 		std::cerr << "[ERROR] CheckersView can't load board texture." << std::endl;
@@ -23,6 +24,7 @@ void CheckersView::Load()
 	}
 	background_.setTexture(TX_bg_, true);
 
+	// Load pieces texture
 	if (!TX_pcs_.loadFromFile("assets/gfx/Checkers.png"))
 	{
 		std::cerr << "[ERROR] CheckersView can't load checkers texture." << std::endl;
@@ -32,6 +34,8 @@ void CheckersView::Load()
 		if (!TX_bg_.loadFromImage(img))
 			std::cerr << "[ERROR] CheckersView can't load backup checkers texture ????" << std::endl;
 	}
+
+	// Set all the textures of the pieces
 	black_.setTexture(TX_pcs_, true);
 	black_.setTextureRect(sf::IntRect({ 0, 0 }, { 100, 100 }));
 	white_.setTexture(TX_pcs_, true);

@@ -156,14 +156,14 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\visuals\CheckersView.cpp" />
-    <ClCompile Include="src\visuals\Board.cpp" />
+    <ClCompile Include="src\model\CheckersModel.cpp" />
     <ClCompile Include="src\core\Game.cpp" />
     <ClCompile Include="src\main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\utils\Common.h" />
     <ClInclude Include="src\visuals\CheckersView.h" />
-    <ClInclude Include="src\visuals\Board.h" />
+    <ClInclude Include="src\model\CheckersModel.h" />
     <ClInclude Include="src\core\Game.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -11,7 +11,7 @@ Game::~Game()
 
 void Game::Load()
 {
-    board_.Init();
+    model_.Init();
     view_.Load();
 }
 
@@ -41,7 +41,7 @@ void Game::Update()
 void Game::Render()
 {
     window_.clear();
-    view_.Render(window_, board_.GetBoard());
+    view_.Render(window_, model_.GetBoard());
     window_.display();
 }
 

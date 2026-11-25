@@ -2,7 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include "../utils/Common.h"
 
-class Board
+class CheckersModel
 {
 public:
 	void Init();
