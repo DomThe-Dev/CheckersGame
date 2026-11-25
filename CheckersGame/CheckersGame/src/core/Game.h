@@ -6,10 +6,13 @@
 class Game
 {
 public:
-	Game(unsigned int _width, unsigned int _height);
+	Game();
 	~Game();
 
 	void Load();
+	void Run();
+
+private:
 	void Update();
 	void HandleInput();
 	void Render();
@@ -18,8 +21,7 @@ public:
 
 private:
 	sf::RenderWindow window_;
-	sf::CircleShape shape_;
 
-	Board board;
-	CheckersView view;
+	Board board_;
+	CheckersView view_;
 };

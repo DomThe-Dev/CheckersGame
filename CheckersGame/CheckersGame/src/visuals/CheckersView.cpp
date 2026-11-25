@@ -1,8 +1,7 @@
 #include "CheckersView.h"
 #include <iostream>
 
-CheckersView::CheckersView(Board& _board) :
-	board_(_board),
+CheckersView::CheckersView() :
 	background_(TX_bg_),
 	black_(TX_pcs_),
 	white_(TX_pcs_),
@@ -48,36 +47,42 @@ void CheckersView::Update()
 
 }
 
-void CheckersView::Render(sf::RenderWindow& _window)
+void CheckersView::Render(sf::RenderWindow& _window, const BoardState& _board)
 {
 	_window.draw(background_);
-	BoardState state = board_.GetBoardState();
 
 	for (float i = 0; i < 8; i++)
 	{
 		for (float j = 0; j < 8; j++)
 		{
 			// If board spot is blank, continue to next one
-			if (state[j][i] == Pieces::Blank)
+			if (_board[j][i] == Pieces::Blank)
 				continue;
 
-			if (state[j][i] == Pieces::Black)
+			if (_board[j][i] == Pieces::Black)
 			{
 				black_.setPosition({ i * 100, j * 100 });
 				_window.draw(black_);
 				continue;
 			}
-			if (state[j][i] == Pieces::White)
+			if (_board[j][i] == Pieces::White)
 			{
 				white_.setPosition({ i * 100, j * 100 });
 				_window.draw(white_);
 				continue;
 			}
+			if (_board[j][i] == Pieces::BlackKing)
+			{
+				white_.setPosition({ i * 100, j * 100 });
+				_window.draw(black_k_);
+				continue;
+			}
+			if (_board[j][i] == Pieces::WhiteKing)
+			{
+				white_.setPosition({ i * 100, j * 100 });
+				_window.draw(white_k_);
+				continue;
+			}
 		}
 	}
-}
-
-bool CheckersView::Unload()
-{
-	return false;
 }

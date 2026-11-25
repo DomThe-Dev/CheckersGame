@@ -32,33 +32,7 @@ void Board::Init()
 	std::cout << std::endl;
 }
 
-const BoardState& Board::GetBoardState() const
+const BoardState& Board::GetBoard() const
 {
 	return board_state_;
-}
-
-void Board::DrawBackground(sf::RenderWindow& _window)
-{
-	sf::RectangleShape white({100.f, 100.f});
-	white.setFillColor(sf::Color::White);
-	sf::RectangleShape black({100.f, 100.f});
-	white.setFillColor(sf::Color::Blue);
-
-	for (float i = 0; i < 8; i++)
-	{
-		for (float j = 0; j < 8; j++)
-		{
-			if (fmod(i + j, 2) == 1)
-			{
-				white.setPosition({ i * 100, j * 100 });
-				_window.draw(white);
-			}
-			else
-			{
-				black.setPosition({ i * 100, j * 100 });
-				_window.draw(black);
-			}
-		}
-	}
-
 }

@@ -3,13 +3,9 @@
 
 int main()
 {
-    Game game(800, 800);
+    Game game;
     game.Load();
+    game.Run();
 
-    while (game.GetWindow().isOpen())
-    {
-        game.HandleInput();
-        game.Update();
-        game.Render();
-    }
+    return 0;
 }
