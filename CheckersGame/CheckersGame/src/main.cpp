@@ -4,6 +4,7 @@
 int main()
 {
     Game game(800, 800);
+    game.Load();
 
     while (game.GetWindow().isOpen())
     {

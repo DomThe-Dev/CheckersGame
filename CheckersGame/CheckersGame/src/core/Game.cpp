@@ -1,6 +1,7 @@
 #include "Game.h"
 
-Game::Game(unsigned int _width, unsigned  int _height)
+Game::Game(unsigned int _width, unsigned  int _height) : 
+    view(board)
 {
 	window_ = sf::RenderWindow(sf::VideoMode({ _width, _height }), "Checkers");
 
@@ -9,6 +10,11 @@ Game::Game(unsigned int _width, unsigned  int _height)
 
 Game::~Game()
 {
+}
+
+void Game::Load()
+{
+    view.Load();
 }
 
 void Game::HandleInput()
@@ -20,10 +26,14 @@ void Game::HandleInput()
     }
 }
 
+void Game::Update()
+{
+}
+
 void Game::Render()
 {
     window_.clear();
-    board.Render(window_);
+    view.Render(window_);
     window_.display();
 }
 

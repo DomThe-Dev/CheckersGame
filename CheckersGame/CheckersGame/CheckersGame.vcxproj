@@ -161,6 +161,7 @@
     <ClCompile Include="src\main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\utils\Common.h" />
     <ClInclude Include="src\visuals\CheckersView.h" />
     <ClInclude Include="src\visuals\Board.h" />
     <ClInclude Include="src\core\Game.h" />

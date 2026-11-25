@@ -1,22 +1,15 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include "../utils/Common.h"
 
 class Board
 {
 public:
 	void Init();
 	void Render(sf::RenderWindow& _window);
+	const BoardState& GetBoardState() const;
 private:
 	void DrawBackground(sf::RenderWindow& _window);
 
-	enum Pieces
-	{
-		Blank = 0,
-		Black,
-		White,
-		BlackKing,
-		WhiteKing
-	};
-
-	int board_state_[8][8];
+	BoardState board_state_;
 };

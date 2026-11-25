@@ -32,9 +32,9 @@ void Board::Init()
 	std::cout << std::endl;
 }
 
-void Board::Render(sf::RenderWindow& _window)
+const BoardState& Board::GetBoardState() const
 {
-	DrawBackground(_window);
+	return board_state_;
 }
 
 void Board::DrawBackground(sf::RenderWindow& _window)
