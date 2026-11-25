@@ -24,12 +24,18 @@
     <ClCompile Include="src\visuals\Board.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\visuals\CheckersView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\core\Game.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\visuals\Board.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\visuals\CheckersView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -2,18 +2,12 @@
 
 Game::Game(unsigned int _width, unsigned  int _height)
 {
-	window_ = sf::RenderWindow(sf::VideoMode({ _width, _height }), "SFML works!");
-    shape_.setRadius(100.f);
-    shape_.setFillColor(sf::Color::Green);
+	window_ = sf::RenderWindow(sf::VideoMode({ _width, _height }), "Checkers");
 
     board.Init();
 }
 
 Game::~Game()
-{
-}
-
-void Game::Update()
 {
 }
 
