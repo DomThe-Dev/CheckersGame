@@ -1,9 +1,7 @@
 #pragma once
 #include <array>
 
-using BoardState = std::array<std::array<int, 8>, 8>;
-
-enum Pieces
+enum class Pieces : uint8_t
 {
 	Blank = 0,
 	Black,
@@ -11,3 +9,5 @@ enum Pieces
 	BlackKing,
 	WhiteKing
 };
+
+using BoardState = std::array<std::array<Pieces, 8>, 8>;

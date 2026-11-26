@@ -2,15 +2,16 @@
 #include <SFML/Graphics.hpp>
 #include "../model/CheckersModel.h"
 #include "../visuals/CheckersView.h"
+#include "../controller/PlayerController.h"
 
 class Game
 {
 public:
-	Game();
+	Game(); // Get the window running
 	~Game();
 
-	void Load();
-	void Run();
+	void Load(); // Load the assets, and base board thing
+	void Run(); // Game loop
 
 private:
 	void Update();
@@ -24,4 +25,5 @@ private:
 
 	CheckersModel model_;
 	CheckersView view_;
+	PlayerController p_control_;
 };

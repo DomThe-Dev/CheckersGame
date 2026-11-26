@@ -10,4 +10,5 @@ public:
 	const BoardState& GetBoard() const;
 private:
 	BoardState board_state_;
+	bool is_player_turn_ = true;
 };
