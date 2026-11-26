@@ -32,7 +32,9 @@ void Game::HandleInput()
         if (event->is<sf::Event::Closed>())
             window_.close();
 
-        p_control_.HandleEvent(*event, window_, model_);
+        // Only play when it is the player's turn
+        if (model_.GetState().player_ == Player::White)
+            p_control_.HandleEvent(*event, window_, model_);
     }
 }
 

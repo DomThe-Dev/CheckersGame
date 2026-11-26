@@ -17,6 +17,13 @@ enum class Player : uint8_t
 	White
 };
 
+enum class End : uint8_t
+{
+	Normal = 0,
+	AIWin,
+	PlayerWin
+};
+
 using BoardState = std::array<std::array<Pieces, 8>, 8>;
 
 struct GameState
