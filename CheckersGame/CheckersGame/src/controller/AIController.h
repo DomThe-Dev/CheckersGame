@@ -33,6 +33,7 @@ public:
 	void Expend();
 	void Simulate();
 	void Backpropagate();
+
 private:
 	AI::Node root_;
 	unsigned int max_runs_ = 10; // How many moves the AI can simulate
