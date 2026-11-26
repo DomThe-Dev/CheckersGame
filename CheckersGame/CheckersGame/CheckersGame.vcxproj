@@ -156,6 +156,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\controller\PlayerController.cpp" />
+    <ClCompile Include="src\utils\MoveManager.cpp" />
     <ClCompile Include="src\visuals\CheckersView.cpp" />
     <ClCompile Include="src\model\CheckersModel.cpp" />
     <ClCompile Include="src\core\Game.cpp" />
@@ -164,6 +165,7 @@
   <ItemGroup>
     <ClInclude Include="src\controller\PlayerController.h" />
     <ClInclude Include="src\utils\Common.h" />
+    <ClInclude Include="src\utils\MoveManager.h" />
     <ClInclude Include="src\visuals\CheckersView.h" />
     <ClInclude Include="src\model\CheckersModel.h" />
     <ClInclude Include="src\core\Game.h" />
