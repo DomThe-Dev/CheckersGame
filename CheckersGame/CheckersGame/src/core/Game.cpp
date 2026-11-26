@@ -31,9 +31,9 @@ void Game::HandleInput()
     {
         if (event->is<sf::Event::Closed>())
             window_.close();
-    }
 
-    p_control_.HandleInput(window_);
+        p_control_.HandleEvent(*event, window_, model_);
+    }
 }
 
 void Game::Update()

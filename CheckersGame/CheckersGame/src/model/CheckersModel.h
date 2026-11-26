@@ -8,10 +8,13 @@ class CheckersModel
 public:
 	void Init();
 
+	const GameState& GetState() const;
 	const BoardState& GetBoard() const;
+
 	std::vector<Move> GetLegalMoves() const;
 
+	bool MakeMove(const Move& _move);
+
 private:
-	BoardState board_state_;
-	bool is_player_turn_ = true;
+	GameState game_state_;
 };

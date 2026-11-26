@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <algorithm>
 
 enum class Pieces : uint8_t
 {
@@ -28,10 +29,20 @@ struct Square
 {
 	uint8_t row_;
 	uint8_t col_;
+
+	bool operator==(const Square& other) const
+	{
+		return row_ == other.row_ && col_ == other.col_;
+	}
 };
 
 struct Move
 {
 	std::vector<Square> path_;
 	std::vector<Square> captured_pieces_;
+
+	bool operator==(const Move& other) const
+	{
+		return path_ == other.path_ && captured_pieces_ == other.captured_pieces_;
+	}
 };
