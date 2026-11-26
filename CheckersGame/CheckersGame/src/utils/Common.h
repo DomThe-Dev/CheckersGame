@@ -10,4 +10,28 @@ enum class Pieces : uint8_t
 	WhiteKing
 };
 
+enum class Player : uint8_t
+{
+	Black = 0,
+	White
+};
+
 using BoardState = std::array<std::array<Pieces, 8>, 8>;
+
+struct GameState
+{
+	BoardState board_; // The current board state on this turn
+	Player player_; // The current player active on this turn
+};
+
+struct Square
+{
+	uint8_t row_;
+	uint8_t col_;
+};
+
+struct Move
+{
+	std::vector<Square> path_;
+	std::vector<Square> captured_pieces_;
+};

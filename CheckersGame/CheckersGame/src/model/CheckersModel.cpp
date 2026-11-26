@@ -27,3 +27,10 @@ const BoardState& CheckersModel::GetBoard() const
 {
 	return board_state_;
 }
+
+std::vector<Move> CheckersModel::GetLegalMoves() const
+{
+	std::vector<Move> possible_moves_;
+
+	return std::vector<Move>();
+}
