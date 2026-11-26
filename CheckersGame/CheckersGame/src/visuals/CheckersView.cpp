@@ -77,13 +77,13 @@ void CheckersView::Render(sf::RenderWindow& _window, const BoardState& _board)
 			}
 			if (_board[j][i] == Pieces::BlackKing)
 			{
-				white_.setPosition({ i * 100, j * 100 });
+				black_k_.setPosition({ i * 100, j * 100 });
 				_window.draw(black_k_);
 				continue;
 			}
 			if (_board[j][i] == Pieces::WhiteKing)
 			{
-				white_.setPosition({ i * 100, j * 100 });
+				white_k_.setPosition({ i * 100, j * 100 });
 				_window.draw(white_k_);
 				continue;
 			}
