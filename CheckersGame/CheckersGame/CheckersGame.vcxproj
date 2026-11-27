@@ -181,6 +181,7 @@
     <ClCompile Include="src\model\CheckersModel.cpp" />
     <ClCompile Include="src\core\Game.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\visuals\UIView.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\controller\AIController.h" />
@@ -191,6 +192,7 @@
     <ClInclude Include="src\visuals\CheckersView.h" />
     <ClInclude Include="src\model\CheckersModel.h" />
     <ClInclude Include="src\core\Game.h" />
+    <ClInclude Include="src\visuals\UIView.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

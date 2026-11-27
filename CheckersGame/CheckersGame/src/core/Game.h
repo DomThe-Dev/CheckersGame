@@ -3,6 +3,7 @@
 
 #include "../model/CheckersModel.h"
 #include "../visuals/CheckersView.h"
+#include "../visuals/UIView.h"
 #include "../controller/PlayerController.h"
 #include "../controller/AIController.h"
 
@@ -28,6 +29,7 @@ private:
 
 	CheckersModel model_;
 	CheckersView view_;
+	UIView ui_;
 	PlayerController p_control_;
 	AIController ai_control_;
 };

@@ -4,8 +4,8 @@
 
 Game::Game()
 {
-	window_ = sf::RenderWindow(sf::VideoMode({ 800, 800 }), "Checkers");
-    ImGui::SFML::Init(window_);
+	window_ = sf::RenderWindow(sf::VideoMode({ 1100, 800 }), "Checkers");
+    ui_.Init(window_);
     clock_.start();
 }
 
@@ -33,8 +33,7 @@ void Game::HandleInput()
 {
     while (const std::optional event = window_.pollEvent())
     {
-        ImGui::SFML::ProcessEvent(window_, *event);
-
+        ui_.HandleInput(window_, *event);
         if (event->is<sf::Event::Closed>())
             window_.close();
 
@@ -51,21 +50,15 @@ void Game::Update()
 {
     sf::Time dt = clock_.restart();
     
-    ImGui::SFML::Update(window_, dt);
+    ui_.Update(window_, dt);
 }
 
 void Game::Render()
 {
-    ImGui::ShowDemoWindow();
-
-    ImGui::Begin("Hello, world!");
-    ImGui::Button("Look at this pretty button");
-    ImGui::End();
-
     window_.clear();
     view_.Render(window_, model_.GetBoard());
 
-    ImGui::SFML::Render(window_);
+    ui_.Render(window_);
     window_.display();
 }
 
