@@ -8,7 +8,7 @@ RandomGen::RandomGen()
 		std::srand(SEED_);
 }
 
-RandomGen& GetInstance()
+RandomGen& RandomGen::GetInstance()
 {
 	static RandomGen instance;
 	return instance;

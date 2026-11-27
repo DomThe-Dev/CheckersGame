@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <memory>
+#include "../utils/MoveManager.h"
 #include "../model/CheckersModel.h"
 #include "../utils/Common.h"
 
@@ -33,18 +34,17 @@ namespace AI
 class AIController
 {
 public:
-	void StartTurn(CheckersModel& _model);
+	void MakeMove(CheckersModel& _model);
 
+private:
 	AI::Node* Select(AI::Node* _starting_node);
 	AI::Node* Expand(AI::Node* _parent);
 	int Simulate(const GameState& _starting_state);
 	void Backpropagate(AI::Node* _node, int result);
-
-private:
 	float CalcUCT(AI::Node* _node);
 
 	AI::Node root_ = {};
-	unsigned int max_runs_ = 10; // How many moves the AI can simulate
-	const int MAX_SIM_ATTEMPTS_ = 200; // How many attempts at simulating one node the AI can make
+	unsigned int max_runs_ = 200; // How many moves the AI can simulate
+	const int MAX_SIM_ATTEMPTS_ = 500; // How many attempts at simulating one node the AI can make
 	float exploration_parameter_ = 0.5f; // How adventurous should the AI be
 };

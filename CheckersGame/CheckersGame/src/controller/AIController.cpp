@@ -1,15 +1,53 @@
 #include "AIController.h"
-#include "../utils/MoveManager.h"
 #include "../utils/RandomGen.h"
 
 // Note, don't try to expand on a node which has no possible moves, set it to nada and go away
 
 
-void AIController::StartTurn(CheckersModel& _model)
+void AIController::MakeMove(CheckersModel& _model)
 {
 	root_ = {};
 	root_.state_ = _model.GetState();
 	root_.untried_moves_ = MoveManager::GetInstance().GetLegalMoves(root_.state_);
+
+	if (root_.IsFullyExpanded())
+		return;
+
+	for (size_t i = 0; i < max_runs_; i++)
+	{
+		AI::Node* node = Select(&root_);
+
+		if (node == nullptr)
+			break;
+
+		if (!node->IsLeafNode() && !node->IsFullyExpanded())
+			node = Expand(node);
+
+		if (node == nullptr)
+			continue;
+
+		float result = Simulate(node->state_);
+
+		Backpropagate(node, result);
+	}
+
+	// Bets node
+	AI::Node* best_child = nullptr;
+
+	for (const auto& child : root_.children_)
+	{
+		if (best_child == nullptr || (child->wins_ / child->visits_) > (best_child->wins_ / best_child->visits_))
+			best_child = child.get();
+	}
+
+	if (best_child == nullptr)
+	{
+		// idk, just see what happens, maybe error, shouldnt happen??
+		__debugbreak;
+		return;
+	}
+
+	_model.MakeMove(best_child->move_);
 }
 
 AI::Node* AIController::Select(AI::Node* _starting_node)
@@ -38,8 +76,10 @@ AI::Node* AIController::Select(AI::Node* _starting_node)
 			}
 		}
 
-		if (best_child == nullptr)
-			return current_node;
+		if (best_child != nullptr)
+			return best_child;
+
+		return current_node;
 	}
 
 	return nullptr;
@@ -59,10 +99,12 @@ AI::Node* AIController::Expand(AI::Node* _parent)
 	child->state_ = MoveManager::GetInstance().MakeMove(_parent->state_, child->move_);;
 	child->untried_moves_ = MoveManager::GetInstance().GetLegalMoves(child->state_);
 
+	AI::Node* child_ptr = child.get();
+
 	// Pass the child to the parent children vector ========================== IDEA, HAVE THE LIST SORTED, AND HAVE THE BEST CHILD BE FIRST???
 	_parent->children_.push_back(std::move(child));
 
-	return child.get();
+	return child_ptr;
 }
 
 int AIController::Simulate(const GameState& _starting_state)
@@ -82,7 +124,7 @@ int AIController::Simulate(const GameState& _starting_state)
 		}
 
 		int move_number = RandomGen::GetInstance().Random(legal_moves.size());
-		sim = MoveManager::GetInstance().MakeMove(_starting_state, legal_moves[move_number]);
+		sim = MoveManager::GetInstance().MakeMove(sim, legal_moves[move_number]);
 	}
 
 	return 0; // If it is like a never ending loop, just count it as a loss, cba
