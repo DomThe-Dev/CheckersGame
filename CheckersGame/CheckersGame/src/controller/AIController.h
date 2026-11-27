@@ -1,5 +1,7 @@
 #pragma once
 #include <vector>
+#include <memory>
+#include "../model/CheckersModel.h"
 #include "../utils/Common.h"
 
 //
@@ -15,26 +17,33 @@ namespace AI
 	struct Node
 	{
 		Node* parent_ = nullptr;
-		std::vector<Node*> children;
+		std::vector<std::unique_ptr<Node>> children_ = {};
+		Move move_ = {}; // Keep track of what move was needed to be made?
 
-		GameState state_ = {};
-		Move move_; // Keep track of what move was needed to be made?
-		int wins_ = 0;
-		int times_visited_ = 0;
-		float average_wins_ = 0;
+		GameState state_ = {}; // State of the game in the current node
+		int visits_ = 0;
+		float wins_ = 0.f;
+		std::vector<Move> untried_moves_;
 
+		bool IsLeafNode() const { return MoveManager::GetInstance().CheckWinner(state_) != Winner::None; }
+		bool IsFullyExpanded() const { return untried_moves_.empty(); }
 	};
 }
 
 class AIController
 {
 public:
-	void Select();
-	void Expend();
+	void StartTurn(CheckersModel& _model);
+
+	AI::Node* Select(AI::Node* _starting_node);
+	AI::Node* Expand(AI::Node* _parent);
 	void Simulate();
 	void Backpropagate();
 
 private:
-	AI::Node root_;
+	float CalcUCT(AI::Node* _node);
+
+	AI::Node root_ = {};
 	unsigned int max_runs_ = 10; // How many moves the AI can simulate
+	float exploration_parameter_ = 0.5f; // How adventurous should the AI be
 };

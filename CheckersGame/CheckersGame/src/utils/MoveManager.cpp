@@ -1,4 +1,5 @@
 #include "MoveManager.h"
+#include "RandomGen.h"
 
 MoveManager& MoveManager::GetInstance()
 {
@@ -96,6 +97,65 @@ std::vector<Move> MoveManager::GetLegalMoves(const GameState& _gs) const
 		return capture_moves;
 
 	return normal_moves;
+}
+
+Winner MoveManager::CheckWinner(GameState _gs) const
+{
+	// Check if the player has moves first, as they are most likely to lose
+	_gs.player_ = Player::White;
+	if (GetLegalMoves(_gs).empty())
+		return Winner::Black;
+
+	// If here, white has some moves they can do, so check if black has any
+	_gs.player_ = Player::Black;
+	if (GetLegalMoves(_gs).empty())
+		return Winner::White;
+
+	return Winner::None;
+}
+
+Player MoveManager::GetOppController(const Player& p)
+{
+	if (p == Player::Black)
+		return Player::White;
+
+	return Player::Black;
+}
+
+GameState MoveManager::MakeMove(const GameState& _gs, const Move& _move)
+{
+	GameState new_state = _gs;
+	Square start = _move.path_.front();
+	Square destination = _move.path_.back();
+
+	// What piece to move
+	Pieces moving_piece = new_state.board_[start.row_][start.col_];
+
+	// Clear the old location
+	new_state.board_[start.row_][start.col_] = Pieces::Blank;
+
+	// Remove the captured pieces
+	for (const Square& captured : _move.captured_pieces_)
+	{
+		new_state.board_[captured.row_][captured.col_] = Pieces::Blank;
+	}
+
+	// Promote piece if needed
+	if (moving_piece == Pieces::Black && destination.row_ == 7)
+	{
+		moving_piece = Pieces::BlackKing;
+	}
+	else if (moving_piece == Pieces::White && destination.row_ == 0)
+	{
+		moving_piece = Pieces::WhiteKing;
+	}
+
+	// Set the piece to its new location
+	new_state.board_[destination.row_][destination.col_] = moving_piece;
+
+	new_state.player_ = GetOppController(_gs.player_);
+
+	return new_state;
 }
 
 bool MoveManager::IsOwnPiece(Pieces _piece, Player _player) const

@@ -17,11 +17,11 @@ enum class Player : uint8_t
 	White
 };
 
-enum class End : uint8_t
+enum class Winner : uint8_t
 {
-	Normal = 0,
-	AIWin,
-	PlayerWin
+	None = 0,
+	Black,
+	White
 };
 
 using BoardState = std::array<std::array<Pieces, 8>, 8>;

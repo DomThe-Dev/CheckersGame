@@ -8,6 +8,9 @@ public:
 	static MoveManager& GetInstance();
 
 	std::vector<Move> GetLegalMoves(const GameState& _gs) const;
+	Winner CheckWinner(GameState _gs) const;
+	Player GetOppController(const Player& _p);
+	GameState MakeMove(const GameState& _gs, const Move& _move);
 
 private:
 	MoveManager() = default;

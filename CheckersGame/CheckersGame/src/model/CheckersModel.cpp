@@ -40,42 +40,7 @@ bool CheckersModel::MakeMove(const Move& _move)
 	if (_move.path_.size() < 2)
 		return false;
 
-	GameState new_state = game_state_;
-	Square start = _move.path_.front();
-	Square destination = _move.path_.back();
-
-	// What piece to move
-	Pieces moving_piece = new_state.board_[start.row_][start.col_];
-
-	// Clear the old location
-	new_state.board_[start.row_][start.col_] = Pieces::Blank;
-
-	// Remove the captured pieces
-	for (const Square& captured : _move.captured_pieces_)
-	{
-		new_state.board_[captured.row_][captured.col_] = Pieces::Blank;
-	}
-
-	// Promote piece if needed
-	if (moving_piece == Pieces::Black && destination.row_ == 7)
-	{
-		moving_piece = Pieces::BlackKing;
-	}
-	else if (moving_piece == Pieces::White && destination.row_ == 0)
-	{
-		moving_piece = Pieces::WhiteKing;
-	}
-
-	// Set the piece to its new location
-	new_state.board_[destination.row_][destination.col_] = moving_piece;
-
-	if (game_state_.player_ == Player::White)
-		new_state.player_ = Player::Black;
-	if (game_state_.player_ == Player::Black)
-		new_state.player_ = Player::White;
-
-	game_state_ = new_state;
-
+	game_state_ = MoveManager::GetInstance().MakeMove(game_state_, _move);
 	return true;
 }
 
