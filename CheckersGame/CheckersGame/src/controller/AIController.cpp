@@ -56,17 +56,47 @@ AI::Node* AIController::Expand(AI::Node* _parent)
 	child->move_ = _parent->untried_moves_[move_number];
 	_parent->untried_moves_.erase(_parent->untried_moves_.begin() + move_number); // Delete that move from parent, which has been given to the child
 
-	// New state = child
-	// game state = parent
-
 	child->state_ = MoveManager::GetInstance().MakeMove(_parent->state_, child->move_);;
-
 	child->untried_moves_ = MoveManager::GetInstance().GetLegalMoves(child->state_);
 
 	// Pass the child to the parent children vector ========================== IDEA, HAVE THE LIST SORTED, AND HAVE THE BEST CHILD BE FIRST???
 	_parent->children_.push_back(std::move(child));
 
 	return child.get();
+}
+
+int AIController::Simulate(const GameState& _starting_state)
+{
+	GameState sim = _starting_state;
+
+	for (size_t i = 0; i < MAX_SIM_ATTEMPTS_; i++)
+	{
+		auto legal_moves = MoveManager::GetInstance().GetLegalMoves(sim);
+
+		// Nothing can be done, turn has already switched, so whoever's turn it is now, they have lost
+		if (legal_moves.empty())
+		{
+			if (sim.player_ == Player::Black)
+				return 0; // Black's turn, so black no moves, meaning black lost
+			return 1; // Player's turn, so player no moves, meaning player lost
+		}
+
+		int move_number = RandomGen::GetInstance().Random(legal_moves.size());
+		sim = MoveManager::GetInstance().MakeMove(_starting_state, legal_moves[move_number]);
+	}
+
+	return 0; // If it is like a never ending loop, just count it as a loss, cba
+}
+
+void AIController::Backpropagate(AI::Node* _node, int result)
+{
+	_node->wins_ += result;
+	_node->visits_ += 1;
+
+	if (_node->parent_ == nullptr)
+		return;
+
+	Backpropagate(_node->parent_, result);
 }
 
 float AIController::CalcUCT(AI::Node* _node)
