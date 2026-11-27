@@ -14,5 +14,5 @@ public:
 	int Random(int _max);
 
 private:
-	const int SEED_ = 5; // 0 for a proper game, with random results. Any other value for debugging purposes.
+	const int SEED_ = 0; // 0 for a proper game, with random results. Any other value for debugging purposes.
 };
