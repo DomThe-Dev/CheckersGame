@@ -1,5 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+
 #include "../model/CheckersModel.h"
 #include "../visuals/CheckersView.h"
 #include "../controller/PlayerController.h"
@@ -23,6 +24,7 @@ private:
 
 private:
 	sf::RenderWindow window_;
+	sf::Clock clock_;
 
 	CheckersModel model_;
 	CheckersView view_;
