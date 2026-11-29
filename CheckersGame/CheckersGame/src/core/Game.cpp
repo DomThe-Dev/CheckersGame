@@ -7,6 +7,8 @@ Game::Game()
 	window_ = sf::RenderWindow(sf::VideoMode({ 1100, 800 }), "Checkers");
     ui_.Init(window_);
     clock_.start();
+
+    ui_.WatchFloat("Time", dt_);
 }
 
 Game::~Game()
@@ -50,6 +52,8 @@ void Game::Update()
 {
     sf::Time dt = clock_.restart();
     
+    dt_ = dt.asMicroseconds();
+
     ui_.Update(window_, dt);
 }
 

@@ -26,6 +26,7 @@ private:
 private:
 	sf::RenderWindow window_;
 	sf::Clock clock_;
+	float dt_ = 1.f;
 
 	CheckersModel model_;
 	CheckersView view_;

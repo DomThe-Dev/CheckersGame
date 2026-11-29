@@ -29,9 +29,40 @@ void UIView::Render(sf::RenderWindow& _window)
 	ImGui::SetNextWindowSize(ui_size_, ImGuiCond_Always);
 
 	// What to render
-	ImGui::Begin("Hello, world!", nullptr, flags);
+	ImGui::Begin("Debug Window", nullptr, flags_);
+
+	for (const auto& bit : values_)
+	{
+		bit();
+	}
+
 	ImGui::Button("Look at this pretty button");
 	ImGui::End();
 
 	ImGui::SFML::Render(_window);
+}
+
+void UIView::AddButton(const std::string& _label, std::function<void()> _function)
+{
+	values_.push_back([_label, _function]()
+		{
+			if (ImGui::Button(_label.c_str()))
+				_function;
+		});
+}
+
+void UIView::WatchFloat(const std::string& _label, float& _value)
+{
+	values_.push_back([_label, &_value]()
+		{
+			ImGui::Text("%s: %.5f", _label.c_str(), _value);
+		});
+}
+
+void UIView::AddFloatSlider(const std::string& _label, float& _value, const float _min, const float _max)
+{
+	values_.push_back([_label, &_value, _min, _max]()
+		{
+			ImGui::SliderFloat(_label.c_str(), &_value, _min, _max);
+		});
 }
