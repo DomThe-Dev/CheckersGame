@@ -47,7 +47,7 @@ private:
 	float CalcUCT(AI::Node* _node);
 
 	AI::Node root_ = {};
-	int max_runs_ = 50; // How many moves the AI can simulate
-	int MAX_SIM_ATTEMPTS_ = 200; // How many attempts at simulating one node the AI can make
-	float exploration_parameter_ = 0.01f; // How adventurous should the AI be
+	int max_runs_ = 200; // How many moves the AI can simulate
+	int MAX_SIM_ATTEMPTS_ = 50; // How many attempts at simulating one node the AI can make
+	float exploration_parameter_ = 0.5f; // How adventurous should the AI be
 };

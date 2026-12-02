@@ -9,7 +9,9 @@ void UIView::Init(sf::RenderWindow& _window)
 {
 	ui_size_.x = _window.getSize().x - 800;
 	ui_size_.y = _window.getSize().y;
-	ImGui::SFML::Init(_window);
+	
+	if (!ImGui::SFML::Init(_window))
+		__debugbreak();
 }
 
 void UIView::HandleInput(const sf::RenderWindow& _window, const sf::Event& _event)

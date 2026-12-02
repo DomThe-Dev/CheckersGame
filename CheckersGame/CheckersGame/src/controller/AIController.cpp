@@ -26,7 +26,7 @@ void AIController::MakeMove(CheckersModel& _model)
 		if (node == nullptr)
 			continue;
 
-		float result = Simulate(node->state_);
+		int result = Simulate(node->state_);
 
 		Backpropagate(node, result);
 	}
@@ -43,7 +43,7 @@ void AIController::MakeMove(CheckersModel& _model)
 	if (best_child == nullptr)
 	{
 		// idk, just see what happens, maybe error, shouldnt happen??
-		__debugbreak;
+		__debugbreak();
 		return;
 	}
 
@@ -63,7 +63,7 @@ AI::Node* AIController::Select(AI::Node* _starting_node)
 			return current_node;
 
 		AI::Node* best_child = nullptr;
-		float best_score = -99999999;
+		float best_score = -99999999.f;
 
 		for (auto& child : current_node->children_)
 		{
@@ -92,7 +92,7 @@ AI::Node* AIController::Expand(AI::Node* _parent)
 	child->parent_ = _parent;
 
 	// Generate a random number between 0 and the amount of moves in the untried moves of the parent
-	int move_number = RandomGen::GetInstance().Random(_parent->untried_moves_.size());
+	int move_number = RandomGen::GetInstance().Random(static_cast<int>(_parent->untried_moves_.size()));
 	child->move_ = _parent->untried_moves_[move_number];
 	_parent->untried_moves_.erase(_parent->untried_moves_.begin() + move_number); // Delete that move from parent, which has been given to the child
 
@@ -123,7 +123,7 @@ int AIController::Simulate(const GameState& _starting_state)
 			return 1; // Player's turn, so player no moves, meaning player lost
 		}
 
-		int move_number = RandomGen::GetInstance().Random(legal_moves.size());
+		int move_number = RandomGen::GetInstance().Random(static_cast<int>(legal_moves.size()));
 		sim = Rules::MakeMove(sim, legal_moves[move_number]);
 	}
 
@@ -147,5 +147,5 @@ float AIController::CalcUCT(AI::Node* _node)
 	if (_node->visits_ == 0)
 		return 999999999.f;
 
-	return _node->wins_ / _node->visits_ + (exploration_parameter_ * sqrt( log(_node->parent_->visits_) / _node->visits_ ));
+	return static_cast<float>(_node->wins_ / _node->visits_ + (exploration_parameter_ * sqrt( log(_node->parent_->visits_) / _node->visits_ )));
 }

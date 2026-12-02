@@ -56,7 +56,7 @@ void Game::Update()
 {
     sf::Time dt = clock_.restart();
     
-    dt_ = dt.asMicroseconds();
+    dt_ = static_cast<float>(dt.asMicroseconds());
 
     ui_.Update(window_, dt);
 }

@@ -21,7 +21,7 @@ public:
 
 private:
 	sf::Vector2u ui_size_ = { 0, 0 }; // How wide the UI thing is gonna be.
-	int ui_pos_ = 0.f;
+	int ui_pos_ = 0;
 	ImGuiWindowFlags flags_ =
 		ImGuiWindowFlags_NoMove |
 		ImGuiWindowFlags_NoResize |
