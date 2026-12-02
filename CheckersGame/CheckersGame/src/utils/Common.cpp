@@ -76,9 +76,9 @@ Piece Util::GetPromotedVersion(const Piece& _p)
 	return _p;
 }
 
-bool Util::IsInsideBoard(const int& _row, const int& _col)
+bool Util::IsInsideBoard(const Square& _square)
 {
-	if (_row >= 0 && _row < 8 && _col >= 0 && _col < 8)
+	if (_square.row_ >= 0 && _square.row_ < 8 && _square.col_ >= 0 && _square.col_ < 8)
 		return true;
 
 	return false;
@@ -95,5 +95,15 @@ bool Util::CanMoveInDirection(const Piece& _piece, const Player& _player, const 
 		return true;
 
 	return false;
+}
+
+Piece Util::GetPieceAt(const BoardState& _bs, const Square& _square)
+{
+	return _bs.at(_square.row_).at(_square.col_);
+}
+
+void Util::SetPieceAt(BoardState& _bs, const Square& _square, const Piece& _piece)
+{
+	_bs.at(_square.row_).at(_square.col_) = _piece;
 }
 

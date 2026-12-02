@@ -14,44 +14,37 @@ std::vector<Move> Rules::GetLegalMoves(const GameState& _gs)
 		for (int col = 0; col < 8; col++)
 		{
 			Piece piece = bs[row][col]; // Piece in the current pos
-
-			// If not our piece, skip
-			if (!Util::IsOwnPiece(piece, _gs.player_))
+			if (!Util::IsOwnPiece(piece, _gs.player_)) // If not our piece, skip
 				continue;
 
-			// First dir is for every piece, use second dir if piece is a king
-			int row_dirs[2] = {dir, -dir};
+			// If the current spot is our piece, note its starting location
+			Square start(row, col);
 
-			// By default, check only forward of piece
-			int num_dirs = 1;
-
-			// If the piece is a king, check both up and down for the piece
-			if (Util::IsKing(piece))
-				num_dirs = 2;
-
-			for (int i = 0; i < num_dirs; i++)
+			// For all the possible directions any piece could move in the game
+			for (const auto& dir : DiagonalMoves)
 			{
-				// The way to move the row pos this time
-				int row_dir = row_dirs[i];
+				// Check if current piece can move in that direction. If not, skip
+				if (!Util::CanMoveInDirection(piece, _gs.player_, dir.row_))
+					continue;
 
-				for (int col_dir = -1; col_dir <= 1; col_dir += 2)
-				{
-					int adj_row = row + row_dir;
-					int adj_col = col + col_dir;
+				// Get a direction, be it top left, bottom right, etc.
+				Square destination(row + dir.row_, col + dir.col_);
 
-					if (!Util::IsInsideBoard(adj_row, adj_col))
-						continue;
+				// If that next position is not within the possible 
+				if (!Util::IsInsideBoard(destination))
+					continue;
 
-					if (bs[adj_row][adj_col] != Piece::Blank)
-						continue;
+				// If that adjacent piece is not blank, skip
+				if (bs[destination.row_][destination.col_] != Piece::Blank)
+					continue;
 
-					Move move;
-					move.path_.push_back(Square(row, col));
-					move.path_.push_back(Square(adj_row, adj_col));
+				Move move;
+				move.path_.push_back(start);
+				move.path_.push_back(destination);
 
-					normal_moves.push_back(move);
-				}
+				normal_moves.push_back(move);
 			}
+
 			Move partial_move;
 
 			CheckCaptureJumpChain(bs, _gs.player_, piece, Square(row, col), partial_move, capture_moves);
@@ -82,7 +75,7 @@ GameState Rules::MakeMove(const GameState& _gs, const Move& _move)
 	Square start = _move.path_.front(); // Starting position
 	Square destination = _move.path_.back(); // End position
 
-	Piece moving_piece = new_state.board_[start.row_][start.col_]; // This piece will be moving
+	Piece moving_piece = Util::GetPieceAt(new_state.board_, start); // This piece will be moving
 	new_state.board_[start.row_][start.col_] = Piece::Blank; // The starting location of that piece is to be removed.
 
 	// Remove the captured Piece
@@ -102,6 +95,33 @@ GameState Rules::MakeMove(const GameState& _gs, const Move& _move)
 void Rules::CheckCaptureJumpChain(const BoardState& _bs, const Player& _player, Piece& _piece, const Square& _curr_square, const Move& _move_so_far, std::vector<Move>& _capture_moves)
 {
 	bool found_extra_capture = false;
+
+	for (const Direction& dir : DiagonalMoves)
+	{
+		if (!Util::CanMoveInDirection(_piece, _player, dir.row_))
+			continue;
+
+		Square victim_pos(_curr_square.row_ + dir.row_, _curr_square.col_ + dir.col_); // Get the position of the victim piece, which will be taken. This is the piece which is diagonal
+		Square landing(_curr_square.row_ + dir.row_ * 2, _curr_square.col_ + dir.col_ * 2); // This is where piece will jump to, so 2x the diagonal
+
+		// Check that where we'd land is within the board, otherwise the other functions will error
+		if (!Util::IsInsideBoard(landing))
+			continue;
+
+		// Check if we're trying to capture an opponent piece
+		if (!Util::IsOppPiece(_bs[victim_pos.row_][victim_pos.col_], _player))
+			continue;
+
+		// Check if landing zone is occupied
+		if (_bs[landing.row_][landing.col_] != Piece::Blank)
+			continue;
+
+		// Next move is within the board, and can take an enemy, so we've found a possible capture.
+		found_extra_capture = true;
+
+
+	}
+
 
 	int forward_dir = 1; // 1 is downward in the array. This is black's default direction.
 

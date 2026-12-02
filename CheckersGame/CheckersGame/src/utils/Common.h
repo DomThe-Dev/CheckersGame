@@ -2,6 +2,7 @@
 #include <array>
 #include <vector>
 #include <algorithm>
+#include <cstdint>
 
 enum class Piece : uint8_t
 {
@@ -65,18 +66,18 @@ struct Move
 
 struct Direction
 {
-	uint8_t row_ = 0;
-	uint8_t col_ = 0;
+	std::int8_t row_ = 0;
+	std::int8_t col_ = 0;
 
 	Direction(int _row, int _col)
 	{
-		row_ = static_cast<uint8_t>(_row);
-		col_ = static_cast<uint8_t>(_col);
+		row_ = static_cast<std::int8_t>(_row);
+		col_ = static_cast<std::int8_t>(_col);
 	}
 };
 
 // All the possible directions a piece could take. First 2 are top left and top right, last 2 are bottom left and bottom right
-std::array<Direction, 4> DiagonalMoves = { Direction(-1, -1), Direction(1, -1), Direction(-1, 1), Direction(1, 1) };
+const std::array<Direction, 4> DiagonalMoves = { Direction(-1, -1), Direction(1, -1), Direction(-1, 1), Direction(1, 1) };
 
 namespace Util
 {
@@ -92,7 +93,9 @@ namespace Util
 	bool IsOppPiece(const Piece& _piece, const Player& _self);
 
 	Piece GetPromotedVersion(const Piece& _p);
-	bool IsInsideBoard(const int& _row, const int& _col);
+	bool IsInsideBoard(const Square& _square);
 
-	bool CanMoveInDirection(const Piece& _piece, const Player& _player, const int& _row_dir);
+	bool CanMoveInDirection(const Piece& _piece, const Player& _player, const int& _row_dir); // Check if this piece, with this player, can move in this direction
+	Piece GetPieceAt(const BoardState& _bs, const Square& _square);
+	void SetPieceAt(BoardState& _bs, const Square& _square, const Piece& _piece);
 }
