@@ -24,7 +24,7 @@ void CheckersView::Load()
 	}
 	background_.setTexture(TX_bg_, true);
 
-	// Load pieces texture
+	// Load Piece texture
 	if (!TX_pcs_.loadFromFile("assets/gfx/Checkers.png"))
 	{
 		std::cerr << "[ERROR] CheckersView can't load checkers texture." << std::endl;
@@ -35,7 +35,7 @@ void CheckersView::Load()
 			std::cerr << "[ERROR] CheckersView can't load backup checkers texture ????" << std::endl;
 	}
 
-	// Set all the textures of the pieces
+	// Set all the textures of the Piece
 	black_.setTexture(TX_pcs_, true);
 	black_.setTextureRect(sf::IntRect({ 0, 0 }, { 100, 100 }));
 	white_.setTexture(TX_pcs_, true);
@@ -60,28 +60,28 @@ void CheckersView::Render(sf::RenderWindow& _window, const BoardState& _board)
 		for (float j = 0; j < 8; j++)
 		{
 			// If board spot is blank, continue to next one
-			if (_board[j][i] == Pieces::Blank)
+			if (_board[j][i] == Piece::Blank)
 				continue;
 
-			if (_board[j][i] == Pieces::Black)
+			if (_board[j][i] == Piece::Black)
 			{
 				black_.setPosition({ i * 100, j * 100 });
 				_window.draw(black_);
 				continue;
 			}
-			if (_board[j][i] == Pieces::White)
+			if (_board[j][i] == Piece::White)
 			{
 				white_.setPosition({ i * 100, j * 100 });
 				_window.draw(white_);
 				continue;
 			}
-			if (_board[j][i] == Pieces::BlackKing)
+			if (_board[j][i] == Piece::BlackKing)
 			{
 				black_k_.setPosition({ i * 100, j * 100 });
 				_window.draw(black_k_);
 				continue;
 			}
-			if (_board[j][i] == Pieces::WhiteKing)
+			if (_board[j][i] == Piece::WhiteKing)
 			{
 				white_k_.setPosition({ i * 100, j * 100 });
 				_window.draw(white_k_);

@@ -2,7 +2,7 @@
 #include <array>
 #include <algorithm>
 
-enum class Pieces : uint8_t
+enum class Piece : uint8_t
 {
 	Blank = 0,
 	Black,
@@ -24,7 +24,8 @@ enum class Winner : uint8_t
 	White
 };
 
-using BoardState = std::array<std::array<Pieces, 8>, 8>;
+// Borad can only ever by 8x8
+using BoardState = std::array<std::array<Piece, 8>, 8>;
 
 struct GameState
 {
@@ -37,6 +38,14 @@ struct Square
 	uint8_t row_;
 	uint8_t col_;
 
+	Square() = default;
+
+	Square(int _row, int _col)
+	{
+		row_ = static_cast<uint8_t>(_row);
+		col_ = static_cast<uint8_t>(_col);
+	}
+
 	bool operator==(const Square& other) const
 	{
 		return row_ == other.row_ && col_ == other.col_;
@@ -46,10 +55,10 @@ struct Square
 struct Move
 {
 	std::vector<Square> path_;
-	std::vector<Square> captured_pieces_;
+	std::vector<Square> captured_Piece_;
 
 	bool operator==(const Move& other) const
 	{
-		return path_ == other.path_ && captured_pieces_ == other.captured_pieces_;
+		return path_ == other.path_ && captured_Piece_ == other.captured_Piece_;
 	}
 };

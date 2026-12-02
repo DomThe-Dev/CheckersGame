@@ -26,7 +26,7 @@ std::vector<Move> MoveManager::GetLegalMoves(const GameState& _gs) const
 	{
 		for (int col = 0; col < 8; col++)
 		{
-			Pieces piece = bs[row][col]; // Piece in the current pos
+			Piece piece = bs[row][col]; // Piece in the current pos
 
 			// If not our piece, skip
 			if (!IsOwnPiece(piece, _gs.player_))
@@ -55,22 +55,19 @@ std::vector<Move> MoveManager::GetLegalMoves(const GameState& _gs) const
 					if (!IsInsideBoard(adj_row, adj_col))
 						continue;
 
-					if (bs[adj_row][adj_col] != Pieces::Blank)
+					if (bs[adj_row][adj_col] != Piece::Blank)
 						continue;
 
 					Move move;
-					Square sq = { row, col };
-					move.path_.push_back(sq);
-					Square sq1 = { adj_row, adj_col };
-					move.path_.push_back(sq1);
+					move.path_.push_back(Square(row, col));
+					move.path_.push_back(Square(adj_row, adj_col));
 
 					normal_moves.push_back(move);
 				}
 			}
 			Move partial_move;
-			Square starting_square = { row, col };
 
-			CheckCaptureJumpChain(bs, _gs.player_, piece, starting_square, partial_move, capture_moves);
+			CheckCaptureJumpChain(bs, _gs.player_, piece, Square(row, col), partial_move, capture_moves);
 		}
 	}
 
@@ -110,25 +107,25 @@ GameState MoveManager::MakeMove(const GameState& _gs, const Move& _move)
 	Square destination = _move.path_.back();
 
 	// What piece to move
-	Pieces moving_piece = new_state.board_[start.row_][start.col_];
+	Piece moving_piece = new_state.board_[start.row_][start.col_];
 
 	// Clear the old location
-	new_state.board_[start.row_][start.col_] = Pieces::Blank;
+	new_state.board_[start.row_][start.col_] = Piece::Blank;
 
-	// Remove the captured pieces
-	for (const Square& captured : _move.captured_pieces_)
+	// Remove the captured Piece
+	for (const Square& captured : _move.captured_Piece_)
 	{
-		new_state.board_[captured.row_][captured.col_] = Pieces::Blank;
+		new_state.board_[captured.row_][captured.col_] = Piece::Blank;
 	}
 
 	// Promote piece if needed
-	if (moving_piece == Pieces::Black && destination.row_ == 7)
+	if (moving_piece == Piece::Black && destination.row_ == 7)
 	{
-		moving_piece = Pieces::BlackKing;
+		moving_piece = Piece::BlackKing;
 	}
-	else if (moving_piece == Pieces::White && destination.row_ == 0)
+	else if (moving_piece == Piece::White && destination.row_ == 0)
 	{
-		moving_piece = Pieces::WhiteKing;
+		moving_piece = Piece::WhiteKing;
 	}
 
 	// Set the piece to its new location
@@ -139,7 +136,7 @@ GameState MoveManager::MakeMove(const GameState& _gs, const Move& _move)
 	return new_state;
 }
 
-void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _player, Pieces& _piece, const Square& _curr_square, const Move& _move_so_far, std::vector<Move>& _capture_moves) const
+void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _player, Piece& _piece, const Square& _curr_square, const Move& _move_so_far, std::vector<Move>& _capture_moves) const
 {
 	bool found_extra_capture = false;
 
@@ -149,7 +146,7 @@ void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _pl
 	if (_player == Player::White)
 		forward_dir = -1; 
 
-	// Default pieces can only move forward, if the piece is a king, then the opposite way is possible too.
+	// Default Piece can only move forward, if the piece is a king, then the opposite way is possible too.
 	int possible_movements[2] = { forward_dir, -forward_dir };
 	int num_dirs = 1; // 1 if the piece can only move forwards, 2 if the piece is a king and can move both directions
 
@@ -183,29 +180,29 @@ void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _pl
 				continue;
 
 			// Landing place must be empty
-			if (_bs[landing_row][landing_col] != Pieces::Blank)
+			if (_bs[landing_row][landing_col] != Piece::Blank)
 				continue;
 
 			found_extra_capture = true;
 
 			BoardState new_board = _bs;
 			// Remove player's piece from it's starting spot
-			new_board[_curr_square.row_][_curr_square.col_] = Pieces::Blank;
+			new_board[_curr_square.row_][_curr_square.col_] = Piece::Blank;
 			// Remove opponent piece
-			new_board[adj_row][adj_col] = Pieces::Blank;
+			new_board[adj_row][adj_col] = Piece::Blank;
 
 			// If piece is promoted to king, stop chain
-			Pieces next_piece = _piece;
+			Piece next_piece = _piece;
 			bool promoted = false;
 
-			if (_piece == Pieces::Black && landing_row == 7)
+			if (_piece == Piece::Black && landing_row == 7)
 			{
-				next_piece = Pieces::BlackKing;
+				next_piece = Piece::BlackKing;
 				promoted = true;
 			}
-			else if (_piece == Pieces::White && landing_row == 0)
+			else if (_piece == Piece::White && landing_row == 0)
 			{
-				next_piece = Pieces::WhiteKing;
+				next_piece = Piece::WhiteKing;
 				promoted = true;
 			}
 
@@ -221,7 +218,7 @@ void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _pl
 			Square captured = { adj_row, adj_col };
 
 			next_move.path_.push_back(landing);
-			next_move.captured_pieces_.push_back(captured);
+			next_move.captured_Piece_.push_back(captured);
 
 			if (promoted)
 			{
@@ -233,41 +230,41 @@ void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _pl
 		}
 	}
 
-	if (!found_extra_capture && !_move_so_far.captured_pieces_.empty())
+	if (!found_extra_capture && !_move_so_far.captured_Piece_.empty())
 	{
 		_capture_moves.push_back(_move_so_far);
 	}
 }
 
-bool MoveManager::IsOwnPiece(Pieces _piece, Player _player) const
+bool MoveManager::IsOwnPiece(Piece _piece, Player _player) const
 {
 	if (_player == Player::White)
-		if (_piece == Pieces::White || _piece == Pieces::WhiteKing)
+		if (_piece == Piece::White || _piece == Piece::WhiteKing)
 			return true;
 
 	if (_player == Player::Black)
-		if (_piece == Pieces::Black || _piece == Pieces::BlackKing)
+		if (_piece == Piece::Black || _piece == Piece::BlackKing)
 			return true;
 	
 	return false;
 }
 
-bool MoveManager::IsOpponentPiece(Pieces _piece, Player _player) const
+bool MoveManager::IsOpponentPiece(Piece _piece, Player _player) const
 {
 	if (_player == Player::Black)
-		if (_piece == Pieces::White || _piece == Pieces::WhiteKing)
+		if (_piece == Piece::White || _piece == Piece::WhiteKing)
 			return true;
 
 	if (_player == Player::White)
-		if (_piece == Pieces::Black || _piece == Pieces::BlackKing)
+		if (_piece == Piece::Black || _piece == Piece::BlackKing)
 			return true;
 
 	return false;
 }
 
-bool MoveManager::IsKing(Pieces _piece) const
+bool MoveManager::IsKing(Piece _piece) const
 {
-	if (_piece == Pieces::WhiteKing || _piece == Pieces::BlackKing)
+	if (_piece == Piece::WhiteKing || _piece == Piece::BlackKing)
 		return true;
 
 	return false;

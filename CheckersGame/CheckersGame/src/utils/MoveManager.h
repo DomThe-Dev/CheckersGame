@@ -17,9 +17,9 @@ private:
 	MoveManager(const MoveManager&) = delete;
 	MoveManager& operator=(const MoveManager&) = delete;
 
-	void CheckCaptureJumpChain(const BoardState& _bs, const Player& _player, Pieces& _piece, const Square& _curr_square, const Move& _move_so_far, std::vector<Move>& _capture_moves) const;
-	bool IsOwnPiece(Pieces _piece, Player _player) const;
-	bool IsOpponentPiece(Pieces _piece, Player _player) const;
-	bool IsKing(Pieces _piece) const;
+	void CheckCaptureJumpChain(const BoardState& _bs, const Player& _player, Piece& _piece, const Square& _curr_square, const Move& _move_so_far, std::vector<Move>& _capture_moves) const;
+	bool IsOwnPiece(Piece _piece, Player _player) const;
+	bool IsOpponentPiece(Piece _piece, Player _player) const;
+	bool IsKing(Piece _piece) const;
 	bool IsInsideBoard(int _row, int _col) const;
 };

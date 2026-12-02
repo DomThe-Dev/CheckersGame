@@ -6,7 +6,7 @@ void CheckersModel::Init()
 	game_state_ = {};
 	game_state_.player_ = Player::White;
 
-	// Set the board up, so all the pieces are in their starting positions
+	// Set the board up, so all the Piece are in their starting positions
 	for (size_t row = 0; row < 8; row++)
 	{
 		for (size_t col = 0; col < 8; col++)
@@ -14,13 +14,13 @@ void CheckersModel::Init()
 			if ((col + row) % 2 == 1)
 			{
 				if (row < 3)
-					game_state_.board_[row][col] = Pieces::Black;
+					game_state_.board_[row][col] = Piece::Black;
 				else if (row >= 5)
-					game_state_.board_[row][col] = Pieces::White;
+					game_state_.board_[row][col] = Piece::White;
 			}
 			else
 			{
-				game_state_.board_[row][col] = Pieces::Blank;
+				game_state_.board_[row][col] = Piece::Blank;
 			}
 		}
 	}

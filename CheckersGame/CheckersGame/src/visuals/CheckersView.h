@@ -11,6 +11,6 @@ public:
 	void Update();
 	void Render(sf::RenderWindow& _window, const BoardState& _board);
 private:
-	sf::Texture TX_bg_, TX_pcs_; // Background and Pieces
+	sf::Texture TX_bg_, TX_pcs_; // Background and Piece
 	sf::Sprite background_, black_, white_, black_k_, white_k_;
 };

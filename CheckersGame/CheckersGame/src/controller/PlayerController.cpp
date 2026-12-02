@@ -24,8 +24,7 @@ void PlayerController::HandleEvent(const sf::Event& _event, const sf::RenderWind
 	int col = mouse_pos.x / 100;
 	int row = mouse_pos.y / 100;
 
-	Square clicked_square = { row, col };
-	HandleSquareClicked(clicked_square, _model);
+	HandleSquareClicked(Square(row, col), _model);
 }
 
 const std::optional<Square>& PlayerController::GetSelectedSquare() const
