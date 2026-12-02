@@ -76,18 +76,18 @@ GameState Rules::MakeMove(const GameState& _gs, const Move& _move)
 	Square destination = _move.path_.back(); // End position
 
 	Piece moving_piece = Util::GetPieceAt(new_state.board_, start); // This piece will be moving
-	new_state.board_[start.row_][start.col_] = Piece::Blank; // The starting location of that piece is to be removed.
+	Util::SetPieceAt(new_state.board_, start, Piece::Blank); // The starting location of that piece is to be removed.
 
 	// Remove the captured Piece
 	for (const Square& captured : _move.captured_Piece_)
-		new_state.board_[captured.row_][captured.col_] = Piece::Blank;
+		Util::SetPieceAt(new_state.board_, captured, Piece::Blank);
 
 	// Promote piece if needed
 	if (!Util::IsKing(moving_piece) && destination.row_ == Util::PromotionRow(_gs.player_))
 		moving_piece = Util::GetPromotedVersion(moving_piece);
 
 	// Set the piece to its new location
-	new_state.board_[destination.row_][destination.col_] = moving_piece;
+	Util::SetPieceAt(new_state.board_, destination, moving_piece);
 	new_state.player_ = Util::GetOpponent(_gs.player_);
 	return new_state;
 }
@@ -109,112 +109,50 @@ void Rules::CheckCaptureJumpChain(const BoardState& _bs, const Player& _player, 
 			continue;
 
 		// Check if we're trying to capture an opponent piece
-		if (!Util::IsOppPiece(_bs[victim_pos.row_][victim_pos.col_], _player))
+		if (!Util::IsOppPiece(Util::GetPieceAt(_bs, victim_pos), _player))
 			continue;
 
 		// Check if landing zone is occupied
-		if (_bs[landing.row_][landing.col_] != Piece::Blank)
+		if (Util::GetPieceAt(_bs, landing) != Piece::Blank)
 			continue;
 
 		// Next move is within the board, and can take an enemy, so we've found a possible capture.
 		found_extra_capture = true;
 
+		// Piece dead_piece = Util::GetPieceAt(_bs, victim_pos);
+		Piece next_piece = _piece;
+		bool piece_promoted = false;
 
-	}
-
-
-	int forward_dir = 1; // 1 is downward in the array. This is black's default direction.
-
-	// If the piece is white, then the move forward is -1, which is up in the array
-	if (_player == Player::White)
-		forward_dir = -1; 
-
-	// Default Piece can only move forward, if the piece is a king, then the opposite way is possible too.
-	int possible_movements[2] = { forward_dir, -forward_dir };
-	int num_dirs = 1; // 1 if the piece can only move forwards, 2 if the piece is a king and can move both directions
-
-	if (Util::IsKing(_piece))
-		num_dirs = 2;
-
-	for (int i = 0; i < num_dirs; i++)
-	{
-		// The way to move the row pos this time
-		int row_dir = possible_movements[i];
-
-		// Left and right diagonals
-		for (int col_dir = -1; col_dir <= 1; col_dir += 2)
+		if (!Util::IsKing(_piece) && landing.row_ == Util::PromotionRow(_player))
 		{
-			int adj_row = _curr_square.row_ + row_dir;
-			int adj_col = _curr_square.col_ + col_dir;
-
-			// If that next spot is out the board, skip
-			if (!Util::IsInsideBoard(adj_row, adj_col))
-				continue;
-
-			// If there is no opponent on that spot, skip
-			if (!Util::IsOppPiece(_bs[adj_row][adj_col], _player))
-				continue;
-
-			int landing_row = _curr_square.row_ + (row_dir * 2);
-			int landing_col = _curr_square.col_ + (col_dir * 2);
-
-			// If that next spot is out the board, skip
-			if (!Util::IsInsideBoard(landing_row, landing_col))
-				continue;
-
-			// Landing place must be empty
-			if (_bs[landing_row][landing_col] != Piece::Blank)
-				continue;
-
-			found_extra_capture = true;
-
-			BoardState new_board = _bs;
-			// Remove player's piece from it's starting spot
-			new_board[_curr_square.row_][_curr_square.col_] = Piece::Blank;
-			// Remove opponent piece
-			new_board[adj_row][adj_col] = Piece::Blank;
-
-			// If piece is promoted to king, stop chain
-			Piece next_piece = _piece;
-			bool promoted = false;
-
-			if (_piece == Piece::Black && landing_row == 7)
-			{
-				next_piece = Piece::BlackKing;
-				promoted = true;
-			}
-			else if (_piece == Piece::White && landing_row == 0)
-			{
-				next_piece = Piece::WhiteKing;
-				promoted = true;
-			}
-
-			new_board[landing_row][landing_col] = next_piece;
-
-			Move next_move = _move_so_far;
-
-			// Add the starting square
-			if (next_move.path_.empty())
-				next_move.path_.push_back(_curr_square);
-
-			Square landing = { landing_row, landing_col };
-			Square captured = { adj_row, adj_col };
-
-			next_move.path_.push_back(landing);
-			next_move.captured_Piece_.push_back(captured);
-
-			if (promoted)
-			{
-				_capture_moves.push_back(next_move);
-				continue;
-			}
-
-			CheckCaptureJumpChain(new_board, _player, next_piece, landing, next_move, _capture_moves);
+			piece_promoted = true;
+			next_piece = Util::GetPromotedVersion(next_piece);
 		}
+
+		BoardState new_board = _bs;
+
+		Util::SetPieceAt(new_board, _curr_square, Piece::Blank); // Remove player's piece from it's starting spot
+		Util::SetPieceAt(new_board, victim_pos, Piece::Blank); // Remove opponent piece
+		Util::SetPieceAt(new_board, landing, next_piece); // Set the landing to be the new piece
+
+		Move next_move = _move_so_far;
+
+		// Add the starting square
+		if (next_move.path_.empty())
+			next_move.path_.push_back(_curr_square);
+
+		next_move.path_.push_back(landing);
+		next_move.captured_Piece_.push_back(victim_pos);
+
+		if (piece_promoted)
+		{
+			_capture_moves.push_back(next_move);
+			continue;
+		}
+
+		CheckCaptureJumpChain(new_board, _player, next_piece, landing, next_move, _capture_moves);
 	}
 
 	if (!found_extra_capture && !_move_so_far.captured_Piece_.empty())
-	{
 		_capture_moves.push_back(_move_so_far);
-	}
 }

@@ -99,11 +99,11 @@ bool Util::CanMoveInDirection(const Piece& _piece, const Player& _player, const 
 
 Piece Util::GetPieceAt(const BoardState& _bs, const Square& _square)
 {
-	return _bs.at(_square.row_).at(_square.col_);
+	return _bs[_square.row_][_square.col_];
 }
 
 void Util::SetPieceAt(BoardState& _bs, const Square& _square, const Piece& _piece)
 {
-	_bs.at(_square.row_).at(_square.col_) = _piece;
+	_bs[_square.row_][_square.col_] = _piece;
 }
 
