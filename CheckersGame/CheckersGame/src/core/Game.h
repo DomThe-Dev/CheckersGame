@@ -1,7 +1,9 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+
 #include "../model/CheckersModel.h"
 #include "../visuals/CheckersView.h"
+#include "../visuals/UIView.h"
 #include "../controller/PlayerController.h"
 #include "../controller/AIController.h"
 
@@ -23,9 +25,12 @@ private:
 
 private:
 	sf::RenderWindow window_;
+	sf::Clock clock_;
+	float dt_ = 1.f;
 
 	CheckersModel model_;
 	CheckersView view_;
+	UIView ui_;
 	PlayerController p_control_;
 	AIController ai_control_;
 };

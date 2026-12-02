@@ -1,8 +1,14 @@
 #include "Game.h"
+#include <imgui.h>
+#include <imgui-SFML.h>
 
 Game::Game()
 {
-	window_ = sf::RenderWindow(sf::VideoMode({ 800, 800 }), "Checkers");
+	window_ = sf::RenderWindow(sf::VideoMode({ 1100, 800 }), "Checkers");
+    ui_.Init(window_);
+    clock_.start();
+
+    ui_.WatchFloat("Time", dt_);
 }
 
 Game::~Game()
@@ -29,6 +35,7 @@ void Game::HandleInput()
 {
     while (const std::optional event = window_.pollEvent())
     {
+        ui_.HandleInput(window_, *event);
         if (event->is<sf::Event::Closed>())
             window_.close();
 
@@ -43,12 +50,19 @@ void Game::HandleInput()
 
 void Game::Update()
 {
+    sf::Time dt = clock_.restart();
+    
+    dt_ = dt.asMicroseconds();
+
+    ui_.Update(window_, dt);
 }
 
 void Game::Render()
 {
     window_.clear();
     view_.Render(window_, model_.GetBoard());
+
+    ui_.Render(window_);
     window_.display();
 }
 
