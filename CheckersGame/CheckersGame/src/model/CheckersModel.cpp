@@ -1,5 +1,5 @@
 #include "CheckersModel.h"
-#include "../utils/MoveManager.h"
+#include "../utils/Rules.h"
 
 void CheckersModel::Init()
 {
@@ -40,7 +40,7 @@ bool CheckersModel::MakeMove(const Move& _move)
 	if (_move.path_.size() < 2)
 		return false;
 
-	game_state_ = MoveManager::GetInstance().MakeMove(game_state_, _move);
+	game_state_ = Rules::MakeMove(game_state_, _move);
 	return true;
 }
 
@@ -56,5 +56,5 @@ const BoardState& CheckersModel::GetBoard() const
 
 std::vector<Move> CheckersModel::GetLegalMoves() const
 {
-	return MoveManager::GetInstance().GetLegalMoves(game_state_);
+	return Rules::GetLegalMoves(game_state_);
 }

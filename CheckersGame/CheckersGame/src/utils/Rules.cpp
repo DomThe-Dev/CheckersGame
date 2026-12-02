@@ -1,14 +1,8 @@
-#include "MoveManager.h"
+#include "Rules.h"
 #include "RandomGen.h"
 #include "Common.h"
 
-MoveManager& MoveManager::GetInstance()
-{
-	static MoveManager instance;
-	return instance;
-}
-
-std::vector<Move> MoveManager::GetLegalMoves(const GameState& _gs) const
+std::vector<Move> Rules::GetLegalMoves(const GameState& _gs)
 {
 	// Normal moves cannot be taken if there are any capture moves
 	std::vector<Move> normal_moves;
@@ -78,7 +72,7 @@ std::vector<Move> MoveManager::GetLegalMoves(const GameState& _gs) const
 	return normal_moves;
 }
 
-Winner MoveManager::CheckWinner(GameState _gs) const
+Winner Rules::CheckWinner(GameState _gs)
 {
 	// Check if the player has moves first, as they are most likely to lose
 	_gs.player_ = Player::White;
@@ -93,15 +87,7 @@ Winner MoveManager::CheckWinner(GameState _gs) const
 	return Winner::None;
 }
 
-Player MoveManager::GetOppController(const Player& p)
-{
-	if (p == Player::Black)
-		return Player::White;
-
-	return Player::Black;
-}
-
-GameState MoveManager::MakeMove(const GameState& _gs, const Move& _move)
+GameState Rules::MakeMove(const GameState& _gs, const Move& _move)
 {
 	GameState new_state = _gs;
 	Square start = _move.path_.front();
@@ -132,12 +118,12 @@ GameState MoveManager::MakeMove(const GameState& _gs, const Move& _move)
 	// Set the piece to its new location
 	new_state.board_[destination.row_][destination.col_] = moving_piece;
 
-	new_state.player_ = GetOppController(_gs.player_);
+	new_state.player_ = Util::GetOpponent(_gs.player_);
 
 	return new_state;
 }
 
-void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _player, Piece& _piece, const Square& _curr_square, const Move& _move_so_far, std::vector<Move>& _capture_moves) const
+void Rules::CheckCaptureJumpChain(const BoardState& _bs, const Player& _player, Piece& _piece, const Square& _curr_square, const Move& _move_so_far, std::vector<Move>& _capture_moves)
 {
 	bool found_extra_capture = false;
 

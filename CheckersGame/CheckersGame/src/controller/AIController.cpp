@@ -8,7 +8,7 @@ void AIController::MakeMove(CheckersModel& _model)
 {
 	root_ = {};
 	root_.state_ = _model.GetState();
-	root_.untried_moves_ = MoveManager::GetInstance().GetLegalMoves(root_.state_);
+	root_.untried_moves_ = Rules::GetLegalMoves(root_.state_);
 
 	if (root_.IsFullyExpanded())
 		return;
@@ -96,8 +96,8 @@ AI::Node* AIController::Expand(AI::Node* _parent)
 	child->move_ = _parent->untried_moves_[move_number];
 	_parent->untried_moves_.erase(_parent->untried_moves_.begin() + move_number); // Delete that move from parent, which has been given to the child
 
-	child->state_ = MoveManager::GetInstance().MakeMove(_parent->state_, child->move_);;
-	child->untried_moves_ = MoveManager::GetInstance().GetLegalMoves(child->state_);
+	child->state_ = Rules::MakeMove(_parent->state_, child->move_);;
+	child->untried_moves_ = Rules::GetLegalMoves(child->state_);
 
 	AI::Node* child_ptr = child.get();
 
@@ -113,7 +113,7 @@ int AIController::Simulate(const GameState& _starting_state)
 
 	for (size_t i = 0; i < MAX_SIM_ATTEMPTS_; i++)
 	{
-		auto legal_moves = MoveManager::GetInstance().GetLegalMoves(sim);
+		auto legal_moves = Rules::GetLegalMoves(sim);
 
 		// Nothing can be done, turn has already switched, so whoever's turn it is now, they have lost
 		if (legal_moves.empty())
@@ -124,7 +124,7 @@ int AIController::Simulate(const GameState& _starting_state)
 		}
 
 		int move_number = RandomGen::GetInstance().Random(legal_moves.size());
-		sim = MoveManager::GetInstance().MakeMove(sim, legal_moves[move_number]);
+		sim = Rules::MakeMove(sim, legal_moves[move_number]);
 	}
 
 	return 0; // If it is like a never ending loop, just count it as a loss, cba

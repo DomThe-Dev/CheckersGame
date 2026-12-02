@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <memory>
-#include "../utils/MoveManager.h"
+#include "../utils/Rules.h"
 #include "../model/CheckersModel.h"
 #include "../utils/Common.h"
 
@@ -26,7 +26,7 @@ namespace AI
 		float wins_ = 0.f;
 		std::vector<Move> untried_moves_;
 
-		bool IsLeafNode() const { return MoveManager::GetInstance().CheckWinner(state_) != Winner::None; }
+		bool IsLeafNode() const { return Rules::CheckWinner(state_) != Winner::None; }
 		bool IsFullyExpanded() const { return untried_moves_.empty(); }
 	};
 }
