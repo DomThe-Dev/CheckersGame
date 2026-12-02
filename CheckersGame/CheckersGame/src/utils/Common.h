@@ -63,14 +63,29 @@ struct Move
 	}
 };
 
+struct Direction
+{
+	uint8_t row_ = 0;
+	uint8_t col_ = 0;
+
+	Direction(int _row, int _col)
+	{
+		row_ = static_cast<uint8_t>(_row);
+		col_ = static_cast<uint8_t>(_col);
+	}
+};
+
+// All the possible directions a piece could take. First 2 are top left and top right, last 2 are bottom left and bottom right
+std::array<Direction, 4> DiagonalMoves = { Direction(-1, -1), Direction(1, -1), Direction(-1, 1), Direction(1, 1) };
+
 namespace Util
 {
 	bool IsKing(const Piece& _p);
 	bool IsBlack(const Piece& _p);
 	bool IsWhite(const Piece& _p);
+	int GetForwardDir(const Player& _p); // Can't have it be piece. Piece could be blank, and if king, there's multiple directions.
 
 	Player GetOpponent(const Player& _p);
-	int ForwardDir(const Player& _p);
 	int PromotionRow(const Player& _p);
 
 	bool IsOwnPiece(const Piece& _piece, const Player& _self);
@@ -78,4 +93,6 @@ namespace Util
 
 	Piece GetPromotedVersion(const Piece& _p);
 	bool IsInsideBoard(const int& _row, const int& _col);
+
+	bool CanMoveInDirection(const Piece& _piece, const Player& _player, const int& _row_dir);
 }

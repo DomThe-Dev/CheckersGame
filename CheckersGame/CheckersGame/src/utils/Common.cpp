@@ -32,7 +32,7 @@ Player Util::GetOpponent(const Player& _p)
 		return Player::Black;
 }
 
-int Util::ForwardDir(const Player& _p)
+int Util::GetForwardDir(const Player& _p)
 {
 	// If black, the piece moves downward in the array, which is +1
 	if (_p == Player::Black)
@@ -79,6 +79,19 @@ Piece Util::GetPromotedVersion(const Piece& _p)
 bool Util::IsInsideBoard(const int& _row, const int& _col)
 {
 	if (_row >= 0 && _row < 8 && _col >= 0 && _col < 8)
+		return true;
+
+	return false;
+}
+
+bool Util::CanMoveInDirection(const Piece& _piece, const Player& _player, const int& _row_dir)
+{
+	// Kings can move in any direction
+	if (IsKing(_piece))
+		return true;
+
+	// If the proposed direction is the same as the one the player can go in, all good
+	if (_row_dir == GetForwardDir(_player))
 		return true;
 
 	return false;

@@ -7,15 +7,7 @@ std::vector<Move> Rules::GetLegalMoves(const GameState& _gs)
 	// Normal moves cannot be taken if there are any capture moves
 	std::vector<Move> normal_moves;
 	std::vector<Move> capture_moves;
-
 	const BoardState& bs = _gs.board_;
-
-	// Default to black, they move down, which is +1 in array
-	int dir = 1;
-
-	// If player white, they move up, which is -1 in array
-	if (_gs.player_ == Player::White)
-		dir = -1;
 
 	for (int row = 0; row < 8; row++)
 	{
