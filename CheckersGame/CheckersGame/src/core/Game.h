@@ -6,6 +6,7 @@
 #include "../visuals/UIView.h"
 #include "../controller/PlayerController.h"
 #include "../controller/AIController.h"
+#include "../controller/RandomController.h"
 
 class Game
 {
@@ -33,4 +34,5 @@ private:
 	UIView ui_;
 	PlayerController p_control_;
 	AIController ai_control_;
+	RandomController r_control_;
 };

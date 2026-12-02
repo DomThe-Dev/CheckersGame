@@ -173,6 +173,7 @@
     <ClCompile Include="..\extern\ImGUI\include\imgui_draw.cpp" />
     <ClCompile Include="..\extern\ImGUI\include\imgui_tables.cpp" />
     <ClCompile Include="..\extern\ImGUI\include\imgui_widgets.cpp" />
+    <ClCompile Include="src\controller\RandomController.cpp" />
     <ClCompile Include="src\controller\AIController.cpp" />
     <ClCompile Include="src\controller\PlayerController.cpp" />
     <ClCompile Include="src\utils\Common.cpp" />
@@ -185,6 +186,7 @@
     <ClCompile Include="src\visuals\UIView.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\controller\RandomController.h" />
     <ClInclude Include="src\controller\AIController.h" />
     <ClInclude Include="src\controller\PlayerController.h" />
     <ClInclude Include="src\utils\Common.h" />

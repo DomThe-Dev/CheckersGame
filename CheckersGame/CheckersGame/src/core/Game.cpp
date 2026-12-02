@@ -45,7 +45,8 @@ void Game::HandleInput()
 
         // Only play when it is the player's turn
         if (model_.GetState().player_ == Player::White)
-            p_control_.HandleEvent(*event, window_, model_);
+            r_control_.MakeMove(model_);
+            //p_control_.HandleEvent(*event, window_, model_);
 
         if (model_.GetState().player_ == Player::Black)
             ai_control_.MakeMove(model_);
