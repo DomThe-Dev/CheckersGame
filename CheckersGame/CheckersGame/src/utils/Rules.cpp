@@ -4,8 +4,7 @@
 
 std::vector<Move> Rules::GetLegalMoves(const GameState& _gs)
 {
-	// Normal moves cannot be taken if there are any capture moves
-	std::vector<Move> normal_moves;
+	std::vector<Move> normal_moves; // Normal moves cannot be taken if there are any capture moves
 	std::vector<Move> capture_moves;
 	const BoardState& bs = _gs.board_;
 
@@ -17,8 +16,7 @@ std::vector<Move> Rules::GetLegalMoves(const GameState& _gs)
 			if (!Util::IsOwnPiece(piece, _gs.player_)) // If not our piece, skip
 				continue;
 
-			// If the current spot is our piece, note its starting location
-			Square start(row, col);
+			Square start(row, col); // If the current spot is our piece, note its starting location
 
 			// For all the possible directions any piece could move in the game
 			for (const auto& dir : DiagonalMoves)
@@ -27,8 +25,7 @@ std::vector<Move> Rules::GetLegalMoves(const GameState& _gs)
 				if (!Util::CanMoveInDirection(piece, _gs.player_, dir.row_))
 					continue;
 
-				// Get a direction, be it top left, bottom right, etc.
-				Square destination(row + dir.row_, col + dir.col_);
+				Square destination(row + dir.row_, col + dir.col_); // Get a direction, be it top left, bottom right, etc.
 
 				// If that next position is not within the possible 
 				if (!Util::IsInsideBoard(destination))
@@ -86,8 +83,7 @@ GameState Rules::MakeMove(const GameState& _gs, const Move& _move)
 	if (!Util::IsKing(moving_piece) && destination.row_ == Util::PromotionRow(_gs.player_))
 		moving_piece = Util::GetPromotedVersion(moving_piece);
 
-	// Set the piece to its new location
-	Util::SetPieceAt(new_state.board_, destination, moving_piece);
+	Util::SetPieceAt(new_state.board_, destination, moving_piece); // Set the piece to its new location
 	new_state.player_ = Util::GetOpponent(_gs.player_);
 	return new_state;
 }
@@ -116,10 +112,8 @@ void Rules::CheckCaptureJumpChain(const BoardState& _bs, const Player& _player, 
 		if (Util::GetPieceAt(_bs, landing) != Piece::Blank)
 			continue;
 
-		// Next move is within the board, and can take an enemy, so we've found a possible capture.
-		found_extra_capture = true;
+		found_extra_capture = true; // Next move is within the board, and can take an enemy, so we've found a possible capture.
 
-		// Piece dead_piece = Util::GetPieceAt(_bs, victim_pos);
 		Piece next_piece = _piece;
 		bool piece_promoted = false;
 
