@@ -72,54 +72,38 @@ std::vector<Move> Rules::GetLegalMoves(const GameState& _gs)
 	return normal_moves;
 }
 
-Winner Rules::CheckWinner(GameState _gs)
+Winner Rules::CheckWinner(const GameState& _gs)
 {
-	// Check if the player has moves first, as they are most likely to lose
-	_gs.player_ = Player::White;
-	if (GetLegalMoves(_gs).empty())
+	// If the current state has 
+	if (!GetLegalMoves(_gs).empty())
+		return Winner::None;
+
+	if (_gs.player_ == Player::White)
 		return Winner::Black;
 
-	// If here, white has some moves they can do, so check if black has any
-	_gs.player_ = Player::Black;
-	if (GetLegalMoves(_gs).empty())
-		return Winner::White;
-
-	return Winner::None;
+	return Winner::White;
 }
 
 GameState Rules::MakeMove(const GameState& _gs, const Move& _move)
 {
 	GameState new_state = _gs;
-	Square start = _move.path_.front();
-	Square destination = _move.path_.back();
+	Square start = _move.path_.front(); // Starting position
+	Square destination = _move.path_.back(); // End position
 
-	// What piece to move
-	Piece moving_piece = new_state.board_[start.row_][start.col_];
-
-	// Clear the old location
-	new_state.board_[start.row_][start.col_] = Piece::Blank;
+	Piece moving_piece = new_state.board_[start.row_][start.col_]; // This piece will be moving
+	new_state.board_[start.row_][start.col_] = Piece::Blank; // The starting location of that piece is to be removed.
 
 	// Remove the captured Piece
 	for (const Square& captured : _move.captured_Piece_)
-	{
 		new_state.board_[captured.row_][captured.col_] = Piece::Blank;
-	}
 
 	// Promote piece if needed
-	if (moving_piece == Piece::Black && destination.row_ == 7)
-	{
-		moving_piece = Piece::BlackKing;
-	}
-	else if (moving_piece == Piece::White && destination.row_ == 0)
-	{
-		moving_piece = Piece::WhiteKing;
-	}
+	if (!Util::IsKing(moving_piece) && destination.row_ == Util::PromotionRow(_gs.player_))
+		moving_piece = Util::GetPromotedVersion(moving_piece);
 
 	// Set the piece to its new location
 	new_state.board_[destination.row_][destination.col_] = moving_piece;
-
 	new_state.player_ = Util::GetOpponent(_gs.player_);
-
 	return new_state;
 }
 
