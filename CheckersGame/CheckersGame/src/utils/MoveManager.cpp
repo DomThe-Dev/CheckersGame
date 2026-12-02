@@ -1,5 +1,6 @@
 #include "MoveManager.h"
 #include "RandomGen.h"
+#include "Common.h"
 
 MoveManager& MoveManager::GetInstance()
 {
@@ -29,7 +30,7 @@ std::vector<Move> MoveManager::GetLegalMoves(const GameState& _gs) const
 			Piece piece = bs[row][col]; // Piece in the current pos
 
 			// If not our piece, skip
-			if (!IsOwnPiece(piece, _gs.player_))
+			if (!Util::IsOwnPiece(piece, _gs.player_))
 				continue;
 
 			// First dir is for every piece, use second dir if piece is a king
@@ -39,7 +40,7 @@ std::vector<Move> MoveManager::GetLegalMoves(const GameState& _gs) const
 			int num_dirs = 1;
 
 			// If the piece is a king, check both up and down for the piece
-			if (IsKing(piece))
+			if (Util::IsKing(piece))
 				num_dirs = 2;
 
 			for (int i = 0; i < num_dirs; i++)
@@ -52,7 +53,7 @@ std::vector<Move> MoveManager::GetLegalMoves(const GameState& _gs) const
 					int adj_row = row + row_dir;
 					int adj_col = col + col_dir;
 
-					if (!IsInsideBoard(adj_row, adj_col))
+					if (!Util::IsInsideBoard(adj_row, adj_col))
 						continue;
 
 					if (bs[adj_row][adj_col] != Piece::Blank)
@@ -150,7 +151,7 @@ void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _pl
 	int possible_movements[2] = { forward_dir, -forward_dir };
 	int num_dirs = 1; // 1 if the piece can only move forwards, 2 if the piece is a king and can move both directions
 
-	if (IsKing(_piece))
+	if (Util::IsKing(_piece))
 		num_dirs = 2;
 
 	for (int i = 0; i < num_dirs; i++)
@@ -165,18 +166,18 @@ void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _pl
 			int adj_col = _curr_square.col_ + col_dir;
 
 			// If that next spot is out the board, skip
-			if (!IsInsideBoard(adj_row, adj_col))
+			if (!Util::IsInsideBoard(adj_row, adj_col))
 				continue;
 
 			// If there is no opponent on that spot, skip
-			if (!IsOpponentPiece(_bs[adj_row][adj_col], _player))
+			if (!Util::IsOppPiece(_bs[adj_row][adj_col], _player))
 				continue;
 
 			int landing_row = _curr_square.row_ + (row_dir * 2);
 			int landing_col = _curr_square.col_ + (col_dir * 2);
 
 			// If that next spot is out the board, skip
-			if (!IsInsideBoard(landing_row, landing_col))
+			if (!Util::IsInsideBoard(landing_row, landing_col))
 				continue;
 
 			// Landing place must be empty
@@ -234,46 +235,4 @@ void MoveManager::CheckCaptureJumpChain(const BoardState& _bs, const Player& _pl
 	{
 		_capture_moves.push_back(_move_so_far);
 	}
-}
-
-bool MoveManager::IsOwnPiece(Piece _piece, Player _player) const
-{
-	if (_player == Player::White)
-		if (_piece == Piece::White || _piece == Piece::WhiteKing)
-			return true;
-
-	if (_player == Player::Black)
-		if (_piece == Piece::Black || _piece == Piece::BlackKing)
-			return true;
-	
-	return false;
-}
-
-bool MoveManager::IsOpponentPiece(Piece _piece, Player _player) const
-{
-	if (_player == Player::Black)
-		if (_piece == Piece::White || _piece == Piece::WhiteKing)
-			return true;
-
-	if (_player == Player::White)
-		if (_piece == Piece::Black || _piece == Piece::BlackKing)
-			return true;
-
-	return false;
-}
-
-bool MoveManager::IsKing(Piece _piece) const
-{
-	if (_piece == Piece::WhiteKing || _piece == Piece::BlackKing)
-		return true;
-
-	return false;
-}
-
-bool MoveManager::IsInsideBoard(int _row, int _col) const
-{
-	if (_row >= 0 && _row < 8 && _col >= 0 && _col < 8)
-		return true;
-
-	return false;
 }

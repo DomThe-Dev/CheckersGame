@@ -175,6 +175,7 @@
     <ClCompile Include="..\extern\ImGUI\include\imgui_widgets.cpp" />
     <ClCompile Include="src\controller\AIController.cpp" />
     <ClCompile Include="src\controller\PlayerController.cpp" />
+    <ClCompile Include="src\utils\Common.cpp" />
     <ClCompile Include="src\utils\MoveManager.cpp" />
     <ClCompile Include="src\utils\RandomGen.cpp" />
     <ClCompile Include="src\visuals\CheckersView.cpp" />

@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <vector>
 #include <algorithm>
 
 enum class Piece : uint8_t
@@ -24,19 +25,18 @@ enum class Winner : uint8_t
 	White
 };
 
-// Borad can only ever by 8x8
-using BoardState = std::array<std::array<Piece, 8>, 8>;
+using BoardState = std::array<std::array<Piece, 8>, 8>; // Board can only be 8x8
 
 struct GameState
 {
-	BoardState board_; // The current board state on this turn
-	Player player_; // The current player active on this turn
+	BoardState board_ = {}; // The current board state on this turn
+	Player player_ = Player::White; // The current player active on this turn
 };
 
 struct Square
 {
-	uint8_t row_;
-	uint8_t col_;
+	uint8_t row_ = 0;
+	uint8_t col_ = 0;
 
 	Square() = default;
 
@@ -62,3 +62,20 @@ struct Move
 		return path_ == other.path_ && captured_Piece_ == other.captured_Piece_;
 	}
 };
+
+namespace Util
+{
+	bool IsKing(const Piece& _p);
+	bool IsBlack(const Piece& _p);
+	bool IsWhite(const Piece& _p);
+
+	Player GetOpponent(const Player& _p);
+	int ForwardDir(const Player& _p);
+	int PromotionRow(const Player& _p);
+
+	bool IsOwnPiece(const Piece& _piece, const Player& _self);
+	bool IsOppPiece(const Piece& _piece, const Player& _self);
+
+	Piece GetPromotedVersion(const Piece& _p);
+	bool IsInsideBoard(const int& _row, const int& _col);
+}
