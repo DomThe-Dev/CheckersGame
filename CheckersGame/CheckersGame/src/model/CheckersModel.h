@@ -14,7 +14,9 @@ public:
 	const std::vector<Move>& GetLegalMoves() const;
 	Winner GetWinner() const;
 
-
 private:
+	void RefreshLegalMoves();
+
 	GameState game_state_;
+	std::vector<Move> legal_moves_;
 };

@@ -24,16 +24,18 @@ void CheckersModel::Init()
 			}
 		}
 	}
+
+	RefreshLegalMoves();
 }
 
 bool CheckersModel::MakeMove(const Move& _move)
 {
-	std::vector<Move> legal_moves = GetLegalMoves();
+	// If invalid move, leave
+	if (_move.path_.size() < 2)
+		return false;
 
-	auto it = std::find(legal_moves.begin(), legal_moves.end(), _move);
-
-	// If move does not exist, pass
-	if (it == legal_moves.end())
+	// If proposed move is not a legal one, leave
+	if (std::find(legal_moves_.begin(), legal_moves_.end(), _move) == legal_moves_.end())
 		return false;
 
 	// If move doesn't have start and end, pass. Something mustv'e gone terribly wrong
@@ -41,6 +43,7 @@ bool CheckersModel::MakeMove(const Move& _move)
 		return false;
 
 	game_state_ = Rules::MakeMove(game_state_, _move);
+	RefreshLegalMoves();
 	return true;
 }
 
@@ -54,7 +57,23 @@ const BoardState& CheckersModel::GetBoard() const
 	return game_state_.board_;
 }
 
-std::vector<Move> CheckersModel::GetLegalMoves() const
+const std::vector<Move>& CheckersModel::GetLegalMoves() const
 {
-	return Rules::GetLegalMoves(game_state_);
+	return legal_moves_;
+}
+
+Winner CheckersModel::GetWinner() const
+{
+	if (!legal_moves_.empty())
+		return Winner::None;
+
+	if (game_state_.player_ == Player::Black)
+		return Winner::White;
+
+	return Winner::Black;
+}
+
+void CheckersModel::RefreshLegalMoves()
+{
+	legal_moves_ = Rules::GetLegalMoves(game_state_);
 }

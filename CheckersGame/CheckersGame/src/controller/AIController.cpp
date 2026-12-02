@@ -8,7 +8,7 @@ void AIController::MakeMove(CheckersModel& _model)
 {
 	root_ = {};
 	root_.state_ = _model.GetState();
-	root_.untried_moves_ = Rules::GetLegalMoves(root_.state_);
+	root_.untried_moves_ = _model.GetLegalMoves();
 
 	if (root_.IsFullyExpanded())
 		return;
