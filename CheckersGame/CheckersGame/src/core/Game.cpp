@@ -9,6 +9,10 @@ Game::Game()
     clock_.start();
 
     ui_.WatchFloat("Time", dt_);
+    ui_.AddButton("Reset?", [&]() {model_.Init();});
+    ui_.AddIntSlider("Max Runs", ai_control_.GetMaxRuns(), 1, 1000);
+    ui_.AddIntSlider("Max Sims", ai_control_.GetMaxSimAttempts(), 1, 1000);
+    ui_.AddFloatSlider("Exloration Parameter", ai_control_.GetExplorationParameter(), 0.f, 2.f);
 }
 
 Game::~Game()

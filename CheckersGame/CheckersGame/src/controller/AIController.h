@@ -35,6 +35,9 @@ class AIController
 {
 public:
 	void MakeMove(CheckersModel& _model);
+	int& GetMaxRuns() { return max_runs_; };
+	int& GetMaxSimAttempts() { return MAX_SIM_ATTEMPTS_; };
+	float& GetExplorationParameter() { return exploration_parameter_; };
 
 private:
 	AI::Node* Select(AI::Node* _starting_node);
@@ -44,7 +47,7 @@ private:
 	float CalcUCT(AI::Node* _node);
 
 	AI::Node root_ = {};
-	unsigned int max_runs_ = 50; // How many moves the AI can simulate
-	const int MAX_SIM_ATTEMPTS_ = 200; // How many attempts at simulating one node the AI can make
+	int max_runs_ = 50; // How many moves the AI can simulate
+	int MAX_SIM_ATTEMPTS_ = 200; // How many attempts at simulating one node the AI can make
 	float exploration_parameter_ = 0.01f; // How adventurous should the AI be
 };

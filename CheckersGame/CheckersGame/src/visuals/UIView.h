@@ -17,6 +17,7 @@ public:
 	void AddButton(const std::string& _label, std::function<void()> _function);
 	void WatchFloat(const std::string& _label, float& _value);
 	void AddFloatSlider(const std::string& _label, float& _value, const float _min, const float _max);
+	void AddIntSlider(const std::string& _label, int& _value, const int _min, const int _max);
 
 private:
 	sf::Vector2u ui_size_ = { 0, 0 }; // How wide the UI thing is gonna be.

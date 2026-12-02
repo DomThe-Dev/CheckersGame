@@ -32,9 +32,7 @@ void UIView::Render(sf::RenderWindow& _window)
 	ImGui::Begin("Debug Window", nullptr, flags_);
 
 	for (const auto& bit : values_)
-	{
 		bit();
-	}
 
 	ImGui::Button("Look at this pretty button");
 	ImGui::End();
@@ -47,7 +45,7 @@ void UIView::AddButton(const std::string& _label, std::function<void()> _functio
 	values_.push_back([_label, _function]()
 		{
 			if (ImGui::Button(_label.c_str()))
-				_function;
+				_function();
 		});
 }
 
@@ -64,5 +62,13 @@ void UIView::AddFloatSlider(const std::string& _label, float& _value, const floa
 	values_.push_back([_label, &_value, _min, _max]()
 		{
 			ImGui::SliderFloat(_label.c_str(), &_value, _min, _max);
+		});
+}
+
+void UIView::AddIntSlider(const std::string& _label, int& _value, const int _min, const int _max)
+{
+	values_.push_back([_label, &_value, _min, _max]()
+		{
+			ImGui::SliderInt(_label.c_str(), &_value, _min, _max);
 		});
 }
