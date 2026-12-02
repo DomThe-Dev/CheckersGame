@@ -12,6 +12,9 @@ public:
 	const GameState& GetState() const;
 	const BoardState& GetBoard() const;
 	const std::vector<Move>& GetLegalMoves() const;
+	float& GetMoveCount() { return move_count; };
+	float& GetAverage() { return average; };
+	float& GetTotalRuns() { return total_runs; };
 	Winner GetWinner() const;
 
 private:
@@ -19,4 +22,8 @@ private:
 
 	GameState game_state_;
 	std::vector<Move> legal_moves_;
+	float move_count = 0.f;
+	float total_runs = 1.f;
+	float total_moves = 0.f;
+	float average = 0.f;
 };

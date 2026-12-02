@@ -9,10 +9,12 @@ Game::Game()
     clock_.start();
 
     ui_.WatchFloat("Time", dt_);
-    ui_.AddButton("Reset?", [&]() {model_.Init();});
+    ui_.AddButton("Reset?", [&]() {model_.Init(); model_.GetTotalRuns()++; });
     ui_.AddIntSlider("Max Runs", ai_control_.GetMaxRuns(), 1, 1000);
     ui_.AddIntSlider("Max Sims", ai_control_.GetMaxSimAttempts(), 1, 1000);
     ui_.AddFloatSlider("Exloration Parameter", ai_control_.GetExplorationParameter(), 0.f, 2.f);
+    ui_.WatchFloat("Move Count", model_.GetMoveCount());
+    ui_.WatchFloat("Average Moves Needed", model_.GetAverage());
 }
 
 Game::~Game()
@@ -43,13 +45,13 @@ void Game::HandleInput()
         if (event->is<sf::Event::Closed>())
             window_.close();
 
-        // Only play when it is the player's turn
-        if (model_.GetState().player_ == Player::White)
-            r_control_.MakeMove(model_);
-            //p_control_.HandleEvent(*event, window_, model_);
+        //// Only play when it is the player's turn
+        //if (model_.GetState().player_ == Player::White)
+        //    r_control_.MakeMove(model_);
+        //    //p_control_.HandleEvent(*event, window_, model_);
 
-        if (model_.GetState().player_ == Player::Black)
-            ai_control_.MakeMove(model_);
+        //if (model_.GetState().player_ == Player::Black)
+        //    ai_control_.MakeMove(model_);
     }
 }
 
@@ -60,6 +62,20 @@ void Game::Update()
     dt_ = static_cast<float>(dt.asMicroseconds());
 
     ui_.Update(window_, dt);
+
+    if (model_.GetWinner() != Winner::None)
+    {
+        model_.Init(); 
+        model_.GetTotalRuns()++;
+    }
+
+    // Only play when it is the player's turn
+    if (model_.GetState().player_ == Player::White)
+        r_control_.MakeMove(model_);
+    //p_control_.HandleEvent(*event, window_, model_);
+
+    if (model_.GetState().player_ == Player::Black)
+        ai_control_.MakeMove(model_);
 }
 
 void Game::Render()

@@ -5,6 +5,7 @@ void CheckersModel::Init()
 {
 	game_state_ = {};
 	game_state_.player_ = Player::White;
+	move_count = 0;
 
 	// Set the board up, so all the Piece are in their starting positions
 	for (size_t row = 0; row < 8; row++)
@@ -43,6 +44,10 @@ bool CheckersModel::MakeMove(const Move& _move)
 		return false;
 
 	game_state_ = Rules::MakeMove(game_state_, _move);
+	move_count++;
+	total_moves++;
+
+	average = total_moves / total_runs;
 	RefreshLegalMoves();
 	return true;
 }
