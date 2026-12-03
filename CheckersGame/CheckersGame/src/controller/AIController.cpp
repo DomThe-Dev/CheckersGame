@@ -20,13 +20,13 @@ void AIController::MakeMove(CheckersModel& _model)
 		if (node == nullptr)
 			break;
 
-		if (!node->IsLeafNode() && !node->IsFullyExpanded())
+		if (!node->IsFullyExpanded())
 			node = Expand(node);
 
 		if (node == nullptr)
 			continue;
 
-		int result = Simulate(node->state_);
+		Winner result = Simulate(node->state_);
 
 		Backpropagate(node, result);
 	}
@@ -58,9 +58,6 @@ AI::Node* AIController::Select(AI::Node* _starting_node)
 
 	while (current_node != nullptr)
 	{
-		if (current_node->IsLeafNode())
-			return current_node;
-
 		if (!current_node->IsFullyExpanded()) // Has other moves
 			return current_node;
 
@@ -79,7 +76,7 @@ AI::Node* AIController::Select(AI::Node* _starting_node)
 		}
 
 		if (best_child != nullptr)
-			return best_child;
+			return Select(best_child);
 
 		return current_node;
 	}
@@ -109,7 +106,7 @@ AI::Node* AIController::Expand(AI::Node* _parent)
 	return child_ptr;
 }
 
-int AIController::Simulate(const GameState& _starting_state)
+Winner AIController::Simulate(const GameState& _starting_state)
 {
 	GameState sim = _starting_state;
 
@@ -121,26 +118,36 @@ int AIController::Simulate(const GameState& _starting_state)
 		if (legal_moves.empty())
 		{
 			if (sim.player_ == Player::Black)
-				return 0; // Black's turn, so black no moves, meaning black lost
-			return 1; // Player's turn, so player no moves, meaning player lost
+				return Winner::White; // Black's turn, so black no moves, meaning black lost
+			return Winner::Black; // Player's turn, so player no moves, meaning player lost
 		}
 
 		int move_number = RandomGen::GetInstance().Random(static_cast<int>(legal_moves.size()));
 		sim = Rules::MakeMove(sim, legal_moves[move_number]);
 	}
 
-	return 0; // If it is like a never ending loop, just count it as a loss, cba
+	return Winner::Draw; // Now a draw if it takes too long
 }
 
-void AIController::Backpropagate(AI::Node* _node, int result)
+void AIController::Backpropagate(AI::Node* _node, Winner _result)
 {
-	_node->wins_ += result;
-	_node->visits_ += 1;
-
-	if (_node->parent_ == nullptr)
+	if (_node == nullptr)
 		return;
 
-	Backpropagate(_node->parent_, result);
+	Player p;
+	if (_node->parent_ != nullptr)
+		p = _node->parent_->state_.player_;
+	else
+		p = root_.state_.player_;
+
+	_node->visits_++;
+
+	if (_result == Winner::Draw)
+		_node->wins_ += 0.5f;
+	else if (_result == Winner::Black && p == Player::Black)
+		_node->wins_++;
+
+	Backpropagate(_node->parent_, _result);
 }
 
 float AIController::CalcUCT(AI::Node* _node)

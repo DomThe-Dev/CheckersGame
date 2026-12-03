@@ -26,7 +26,6 @@ namespace AI
 		float wins_ = 0.f;
 		std::vector<Move> untried_moves_;
 
-		bool IsLeafNode() const { return Rules::CheckWinner(state_) != Winner::None; }
 		bool IsFullyExpanded() const { return untried_moves_.empty(); }
 	};
 
@@ -56,16 +55,16 @@ public:
 private:
 	AI::Node* Select(AI::Node* _starting_node);
 	AI::Node* Expand(AI::Node* _parent);
-	int Simulate(const GameState& _starting_state);
-	void Backpropagate(AI::Node* _node, int result);
+	Winner Simulate(const GameState& _starting_state);
+	void Backpropagate(AI::Node* _node, Winner _result);
 	float CalcUCT(AI::Node* _node);
 
 	void UpdateMoveStats();
 
 	AI::Node root_ = {};
-	int max_runs_ = 200; // How many moves the AI can simulate
-	int MAX_SIM_ATTEMPTS_ = 50; // How many attempts at simulating one node the AI can make
-	float exploration_parameter_ = 0.5f; // How adventurous should the AI be
+	int max_runs_ = 1000; // How many moves the AI can simulate
+	int MAX_SIM_ATTEMPTS_ = 200; // How many attempts at simulating one node the AI can make
+	float exploration_parameter_ = 1.4f; // How adventurous should the AI be
 
 	std::vector<AI::MoveStat> top_moves_;
 };

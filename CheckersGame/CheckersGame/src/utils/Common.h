@@ -23,7 +23,8 @@ enum class Winner : uint8_t
 {
 	None = 0,
 	Black,
-	White
+	White,
+	Draw
 };
 
 using BoardState = std::array<std::array<Piece, 8>, 8>; // Board can only be 8x8

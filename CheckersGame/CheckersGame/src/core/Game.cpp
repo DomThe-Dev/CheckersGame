@@ -53,9 +53,9 @@ void Game::HandleInput()
             window_.close();
 
         // Only play when it is the player's turn
-        if (model_.GetState().player_ == Player::White)
-            r_control_.MakeMove(model_);
+        //if (model_.GetState().player_ == Player::White)
             //p_control_.HandleEvent(*event, window_, model_);
+            //r_control_.MakeMove(model_);
 
         
     }
@@ -69,16 +69,16 @@ void Game::Update()
 
     ui_.Update(window_, dt);
 
-    //if (model_.GetWinner() != Winner::None)
-    //{
-    //    model_.Init(); 
-    //    model_.GetTotalRuns()++;
-    //}
+    if (model_.GetWinner() != Winner::None)
+    {
+        model_.Init(); 
+        model_.GetTotalRuns()++;
+    }
 
-    //// Only play when it is the player's turn
-    //if (model_.GetState().player_ == Player::White)
-    //    r_control_.MakeMove(model_);
-    ////p_control_.HandleEvent(*event, window_, model_);
+    // Only play when it is the player's turn
+    if (model_.GetState().player_ == Player::White)
+        r_control_.MakeMove(model_);
+    //p_control_.HandleEvent(*event, window_, model_);
 
     if (model_.GetState().player_ == Player::Black)
         ai_control_.MakeMove(model_);
