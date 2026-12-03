@@ -47,6 +47,8 @@ void AIController::MakeMove(CheckersModel& _model)
 		return;
 	}
 
+
+	UpdateMoveStats();
 	_model.MakeMove(best_child->move_);
 }
 
@@ -148,4 +150,30 @@ float AIController::CalcUCT(AI::Node* _node)
 		return 999999999.f;
 
 	return static_cast<float>(_node->wins_ / _node->visits_ + (exploration_parameter_ * sqrt( log(_node->parent_->visits_) / _node->visits_ )));
+}
+
+void AIController::UpdateMoveStats()
+{
+	top_moves_.clear();
+
+	for (const auto& child : root_.children_)
+	{
+		if (child->visits_ == 0)
+			continue;
+
+		AI::MoveStat stat;
+		stat.move_ = child->move_;
+		stat.visits_ = child->visits_;
+		stat.win_rate_ = child->wins_ / static_cast<float>(child->visits_);
+
+		if (top_moves_.size() > 5)
+		{
+			if (top_moves_.back() < stat)
+				top_moves_.back() = stat;
+		}
+		else
+			top_moves_.push_back(stat);
+
+		std::sort(top_moves_.begin(), top_moves_.end());
+	}
 }

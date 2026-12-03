@@ -51,6 +51,11 @@ void UIView::AddButton(const std::string& _label, std::function<void()> _functio
 		});
 }
 
+void UIView::AddWidget(std::function<void()> _function)
+{
+	values_.push_back(_function);
+}
+
 void UIView::WatchFloat(const std::string& _label, float& _value)
 {
 	values_.push_back([_label, &_value]()

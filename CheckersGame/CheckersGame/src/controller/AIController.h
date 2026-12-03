@@ -29,6 +29,18 @@ namespace AI
 		bool IsLeafNode() const { return Rules::CheckWinner(state_) != Winner::None; }
 		bool IsFullyExpanded() const { return untried_moves_.empty(); }
 	};
+
+	struct MoveStat
+	{
+		Move move_ = {};
+		int visits_ = 0;
+		float win_rate_ = 0.f;
+
+		auto operator<=>(const MoveStat& other) const
+		{
+			return other.win_rate_<=> win_rate_;
+		}
+	};
 }
 
 class AIController
@@ -39,6 +51,8 @@ public:
 	int& GetMaxSimAttempts() { return MAX_SIM_ATTEMPTS_; };
 	float& GetExplorationParameter() { return exploration_parameter_; };
 
+	const std::vector<AI::MoveStat>& GetNodeStats() const { return top_moves_; };
+
 private:
 	AI::Node* Select(AI::Node* _starting_node);
 	AI::Node* Expand(AI::Node* _parent);
@@ -46,8 +60,12 @@ private:
 	void Backpropagate(AI::Node* _node, int result);
 	float CalcUCT(AI::Node* _node);
 
+	void UpdateMoveStats();
+
 	AI::Node root_ = {};
 	int max_runs_ = 200; // How many moves the AI can simulate
 	int MAX_SIM_ATTEMPTS_ = 50; // How many attempts at simulating one node the AI can make
 	float exploration_parameter_ = 0.5f; // How adventurous should the AI be
+
+	std::vector<AI::MoveStat> top_moves_;
 };

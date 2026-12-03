@@ -15,6 +15,13 @@ Game::Game()
     ui_.AddFloatSlider("Exloration Parameter", ai_control_.GetExplorationParameter(), 0.f, 2.f);
     ui_.WatchFloat("Move Count", model_.GetMoveCount());
     ui_.WatchFloat("Average Moves Needed", model_.GetAverage());
+
+    ui_.AddWidget([&]() {
+        for (const auto& stat : ai_control_.GetNodeStats())
+        {
+            ImGui::Text("Visits: %d, Winrate: %.2f", stat.visits_, stat.win_rate_ * 100);
+        }
+        });
 }
 
 Game::~Game()
@@ -45,13 +52,12 @@ void Game::HandleInput()
         if (event->is<sf::Event::Closed>())
             window_.close();
 
-        //// Only play when it is the player's turn
-        //if (model_.GetState().player_ == Player::White)
-        //    r_control_.MakeMove(model_);
-        //    //p_control_.HandleEvent(*event, window_, model_);
+        // Only play when it is the player's turn
+        if (model_.GetState().player_ == Player::White)
+            r_control_.MakeMove(model_);
+            //p_control_.HandleEvent(*event, window_, model_);
 
-        //if (model_.GetState().player_ == Player::Black)
-        //    ai_control_.MakeMove(model_);
+        
     }
 }
 
@@ -63,16 +69,16 @@ void Game::Update()
 
     ui_.Update(window_, dt);
 
-    if (model_.GetWinner() != Winner::None)
-    {
-        model_.Init(); 
-        model_.GetTotalRuns()++;
-    }
+    //if (model_.GetWinner() != Winner::None)
+    //{
+    //    model_.Init(); 
+    //    model_.GetTotalRuns()++;
+    //}
 
-    // Only play when it is the player's turn
-    if (model_.GetState().player_ == Player::White)
-        r_control_.MakeMove(model_);
-    //p_control_.HandleEvent(*event, window_, model_);
+    //// Only play when it is the player's turn
+    //if (model_.GetState().player_ == Player::White)
+    //    r_control_.MakeMove(model_);
+    ////p_control_.HandleEvent(*event, window_, model_);
 
     if (model_.GetState().player_ == Player::Black)
         ai_control_.MakeMove(model_);
