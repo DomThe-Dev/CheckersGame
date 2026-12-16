@@ -104,7 +104,7 @@ void Game::Update()
 
     //if (model_.GetState().player_ == Player::Black)
     //    ai_control_.MakeMove(model_);
-    
+
 }
 
 void Game::Render()
