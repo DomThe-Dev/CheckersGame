@@ -66,7 +66,7 @@
     <ClCompile Include="src\visuals\UIView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\statistics\Tester.cpp">
+    <ClCompile Include="src\statistics\Test.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -101,7 +101,7 @@
     <ClInclude Include="src\visuals\UIView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\statistics\Tester.h">
+    <ClInclude Include="src\statistics\Test.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
