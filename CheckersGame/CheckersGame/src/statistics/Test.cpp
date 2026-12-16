@@ -29,20 +29,25 @@ Winner Test::PlayGame(CheckersModel& _model, AIController& _ai, RandomController
 	}
 }
 
-SimResult Test::RunSim(CheckersModel& _model, AIController& _ai, RandomController& _ran, int _max_runs, int _max_sims, int _games)
+SimResult Test::RunSim(int _max_runs, int _max_sims, int _games)
 {
 	SimResult result;
 
 	result.max_runs = _max_runs;
 	result.max_sims = _max_sims;
 
-	_ai.GetMaxRuns() = _max_runs;
-	_ai.GetMaxSimAttempts() = _max_sims;
+	CheckersModel model;
+	AIController ai;
+	RandomController random;
+
+	ai.GetMaxRuns() = _max_runs;
+	ai.GetMaxSimAttempts() = _max_sims;
+
 
 	for (int i = 0; i < _games; i++)
 	{
 		int moves = 0;
-		Winner winner = PlayGame(_model, _ai, _ran, moves);
+		Winner winner = PlayGame(model, ai, random, moves);
 		result.total_moves += moves; // Add the moves from the simulated game
 		result.games_played++;
 
@@ -55,6 +60,28 @@ SimResult Test::RunSim(CheckersModel& _model, AIController& _ai, RandomControlle
 	}
 
 	return result;
+}
+
+std::vector<SimConfig> Test::GenConfigs()
+{
+	std::vector<SimConfig> configs;
+
+	for (int runs = 0; runs <= 500; runs += 10)
+	{
+		for (int sims = 0; sims <= 200; sims += 10)
+		{
+			int acRuns = 1;
+			int acSims = 1;
+			if (sims != 0)
+				acSims = sims;
+			if (runs != 0)
+				acRuns = runs;
+
+			configs.push_back({ runs, sims });
+		}
+	}
+
+	return configs;
 }
 
 void Test::SaveResultsToFile(std::vector<SimResult>& _results)

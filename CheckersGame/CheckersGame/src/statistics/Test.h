@@ -28,9 +28,16 @@ struct SimResult
 	}
 };
 
+struct SimConfig
+{
+	int max_runs = 0;
+	int max_sims = 0;
+};
+
 namespace Test
 {
 	Winner PlayGame(CheckersModel& _model, AIController& _ai, RandomController& _ran, int& _moves);
-	SimResult RunSim(CheckersModel& _model, AIController& _ai, RandomController& _ran, int _max_runs, int _max_sims, int _games);
+	SimResult RunSim(int _max_runs, int _max_sims, int _games);
+	std::vector<SimConfig> GenConfigs();
 	void SaveResultsToFile(std::vector<SimResult>& _results);
 };
