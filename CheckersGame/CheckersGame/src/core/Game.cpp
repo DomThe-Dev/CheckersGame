@@ -37,23 +37,7 @@ void Game::Load()
     model_.Init();
     view_.Load();
 
-    std::vector<SimResult> all_results;
-
-    for (int runs = 0; runs <= 500; runs += 10)
-    {
-        for (int sims = 0; sims <= 200; sims += 10)
-        {
-            int acRuns = 1;
-            int acSims = 1;
-            if (sims != 0)
-                acSims = sims;
-            if (runs != 0)
-                acRuns = runs;
-
-            all_results.push_back(Test::RunSim(model_, ai_control_, r_control_, acRuns, acSims, 150));
-        }
-    }
-    Test::SaveResultsToFile(all_results);
+    Test::Run(150, 32);
 }
 
 void Game::Run()

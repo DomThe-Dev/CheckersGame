@@ -1,6 +1,8 @@
 #include "Test.h"
 #include <fstream>
 #include <iostream>
+#include <thread>
+#include <atomic>
 
 Winner Test::PlayGame(CheckersModel& _model, AIController& _ai, RandomController& _ran, int& _moves)
 {
@@ -82,6 +84,55 @@ std::vector<SimConfig> Test::GenConfigs()
 	}
 
 	return configs;
+}
+
+void Test::Run(int _games_per_sim, int _threads)
+{
+	auto configs = GenConfigs();
+	std::vector<SimResult> results;
+	SimResult padding = {};
+	// Make a space for all the possible results, so the threads can write directly to their index
+	for (int i = 0; i < configs.size(); i++)
+	{
+		results.push_back(padding);
+	}
+
+	std::atomic<int> next_sim_index = 0; // This is what the threads will pick from, to pick the right config and spit out the right result to the right index
+	std::atomic<int> completed_sims = 0;
+
+	std::vector<std::thread> threads;
+
+	std::cout << "Num of configs: " << configs.size() << "\n";
+	std::cout << "Threads being used: " << _threads << "\n";
+
+	for (int i = 0; i < _threads; i++)
+	{
+		threads.emplace_back([&]()
+			{
+				while (true)
+				{
+					int job_index = next_sim_index.fetch_add(1);
+					if (job_index >= configs.size())
+						break;
+
+					const SimConfig& config = configs[job_index];
+					SimResult result = RunSim(config.max_runs, config.max_sims, _games_per_sim);
+
+					results[job_index] = result;
+					int completed = completed_sims.fetch_add(1);
+
+					std::cout << "Completed " << completed << " / " << configs.size() << "\n";
+				}
+			});
+	}
+
+	for (auto& thread : threads)
+	{
+		thread.join();
+	}
+
+	std::cout << "Sims complete" << std::endl;
+	SaveResultsToFile(results);
 }
 
 void Test::SaveResultsToFile(std::vector<SimResult>& _results)

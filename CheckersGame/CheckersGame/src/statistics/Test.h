@@ -39,5 +39,8 @@ namespace Test
 	Winner PlayGame(CheckersModel& _model, AIController& _ai, RandomController& _ran, int& _moves);
 	SimResult RunSim(int _max_runs, int _max_sims, int _games);
 	std::vector<SimConfig> GenConfigs();
+
+	void Run(int _games_per_sim, int _threads);
+
 	void SaveResultsToFile(std::vector<SimResult>& _results);
 };
