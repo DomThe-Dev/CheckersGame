@@ -80,8 +80,10 @@ void Test::SaveResultsToFile(std::vector<SimResult>& _results)
 
 	for (auto& result : _results)
 	{
-		float black_win_rate = (result.black_wins / result.games_played) * 100.f;
-		float white_win_rate = (result.white_wins / result.games_played) * 100.f;
+		float black_win_rate = (static_cast<float>(result.black_wins) / static_cast<float>(result.games_played)) * 100.f;
+		float white_win_rate = (static_cast<float>(result.white_wins) / static_cast<float>(result.games_played)) * 100.f;
+
+		file << std::fixed << std::setprecision(2);
 
 		file << result.max_runs << ", "
 			<< result.max_sims << ", "

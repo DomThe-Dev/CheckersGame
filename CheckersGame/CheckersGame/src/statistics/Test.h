@@ -28,6 +28,7 @@ struct SimResult
 	}
 };
 
+
 namespace Test
 {
 	Winner PlayGame(CheckersModel& _model, AIController& _ai, RandomController& _ran, int& _moves);
