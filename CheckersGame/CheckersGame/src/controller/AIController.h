@@ -62,8 +62,8 @@ private:
 	void UpdateMoveStats();
 
 	AI::Node root_ = {};
-	int max_runs_ = 1000; // How many moves the AI can simulate
-	int MAX_SIM_ATTEMPTS_ = 200; // How many attempts at simulating one node the AI can make
+	int max_runs_ = 150; // How many moves the AI can simulate
+	int MAX_SIM_ATTEMPTS_ = 30; // How many attempts at simulating one node the AI can make
 	float exploration_parameter_ = 1.4f; // How adventurous should the AI be
 
 	std::vector<AI::MoveStat> top_moves_;
