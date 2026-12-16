@@ -1,6 +1,7 @@
 #include "Game.h"
 #include <imgui.h>
 #include <imgui-SFML.h>
+#include "../statistics/Test.h"
 
 Game::Game()
 {
@@ -72,19 +73,22 @@ void Game::Update()
 
     ui_.Update(window_, dt);
 
-    if (model_.GetWinner() != Winner::None)
-    {
-        model_.Init(); 
-        model_.GetTotalRuns()++;
-    }
+    //if (model_.GetWinner() != Winner::None)
+    //{
+    //    model_.Init(); 
+    //    model_.GetTotalRuns()++;
+    //}
 
-    // Only play when it is the player's turn
-    if (model_.GetState().player_ == Player::White)
-        r_control_.MakeMove(model_);
-    //p_control_.HandleEvent(*event, window_, model_);
+    //// Only play when it is the player's turn
+    //if (model_.GetState().player_ == Player::White)
+    //    r_control_.MakeMove(model_);
+    ////p_control_.HandleEvent(*event, window_, model_);
 
-    if (model_.GetState().player_ == Player::Black)
-        ai_control_.MakeMove(model_);
+    //if (model_.GetState().player_ == Player::Black)
+    //    ai_control_.MakeMove(model_);
+    std::vector<SimResult> all_results;
+    all_results.push_back(Test::RunSim(model_, ai_control_, r_control_, 500, 100, 10));
+    Test::SaveResultsToFile(all_results);
 }
 
 void Game::Render()
