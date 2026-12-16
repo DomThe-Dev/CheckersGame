@@ -79,7 +79,7 @@ std::vector<SimConfig> Test::GenConfigs()
 			if (runs != 0)
 				acRuns = runs;
 
-			configs.push_back({ runs, sims });
+			configs.push_back({ acRuns, acSims });
 		}
 	}
 
