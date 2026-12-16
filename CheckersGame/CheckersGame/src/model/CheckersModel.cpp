@@ -67,14 +67,28 @@ const std::vector<Move>& CheckersModel::GetLegalMoves() const
 	return legal_moves_;
 }
 
-Winner CheckersModel::GetWinner() const
+void CheckersModel::ResetStatistics()
+{
+	move_count = 0.f;
+	total_runs = 1.f;
+	total_moves = 0.f;
+	average = 0.f;
+	wins_black = 0;
+	wins_white = 0;
+}
+
+Winner CheckersModel::GetWinner()
 {
 	if (!legal_moves_.empty())
 		return Winner::None;
 
 	if (game_state_.player_ == Player::Black)
+	{
+		wins_white++;
 		return Winner::White;
+	}
 
+	wins_black++;
 	return Winner::Black;
 }
 

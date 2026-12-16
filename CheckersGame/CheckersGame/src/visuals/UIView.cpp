@@ -64,6 +64,14 @@ void UIView::WatchFloat(const std::string& _label, float& _value)
 		});
 }
 
+void UIView::WatchInt(const std::string& _label, int& _value)
+{
+	values_.push_back([_label, &_value]()
+		{
+			ImGui::Text("%s: %d", _label.c_str(), _value);
+		});
+}
+
 void UIView::AddFloatSlider(const std::string& _label, float& _value, const float _min, const float _max)
 {
 	values_.push_back([_label, &_value, _min, _max]()

@@ -15,7 +15,10 @@ public:
 	float& GetMoveCount() { return move_count; };
 	float& GetAverage() { return average; };
 	float& GetTotalRuns() { return total_runs; };
-	Winner GetWinner() const;
+	int& GetBlackWins() { return wins_black; };
+	int& GetWhiteWins() { return wins_white; };
+	void ResetStatistics();
+	Winner GetWinner();
 
 private:
 	void RefreshLegalMoves();
@@ -26,4 +29,6 @@ private:
 	float total_runs = 1.f;
 	float total_moves = 0.f;
 	float average = 0.f;
+	int wins_black = 0;
+	int wins_white = 0;
 };

@@ -9,12 +9,15 @@ Game::Game()
     clock_.start();
 
     ui_.WatchFloat("Time", dt_);
-    ui_.AddButton("Reset?", [&]() {model_.Init(); model_.GetTotalRuns()++; });
+    ui_.AddButton("Reset Board", [&]() {model_.Init(); model_.GetTotalRuns()++; });
+    ui_.AddButton("Reset Sim", [&]() {model_.Init(); model_.ResetStatistics(); });
     ui_.AddIntSlider("Max Runs", ai_control_.GetMaxRuns(), 1, 1000);
     ui_.AddIntSlider("Max Sims", ai_control_.GetMaxSimAttempts(), 1, 1000);
     ui_.AddFloatSlider("Exloration Parameter", ai_control_.GetExplorationParameter(), 0.f, 2.f);
     ui_.WatchFloat("Move Count", model_.GetMoveCount());
     ui_.WatchFloat("Average Moves Needed", model_.GetAverage());
+    ui_.WatchInt("Black Wins", model_.GetBlackWins());
+    ui_.WatchInt("White Wins", model_.GetWhiteWins());
 
     ui_.AddWidget([&]() {
         for (const auto& stat : ai_control_.GetNodeStats())
