@@ -14,7 +14,9 @@ namespace Config
 
 	// Simulation Values
 	constexpr int MAX_RUNS = 400; // How many different moves to try
+	constexpr int RUNS_INCREMENTS = 20; // In the runs loop, how much to increment runs
 	constexpr int MAX_SIMS = 160; // How long to simulate that move
+	constexpr int SIMS_INCREMENTS = 20; // In the for loop, how much to increment sims
 	constexpr int THREAD_COUNT = 32; // How many threads to utilize
-	constexpr int GAMES_PER_SIM = 50; // How many times to rerun the sim
+	constexpr int GAMES_PER_SIM = 100; // How many times to rerun the sim
 }
