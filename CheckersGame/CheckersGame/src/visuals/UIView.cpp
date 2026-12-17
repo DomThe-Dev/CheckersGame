@@ -36,7 +36,6 @@ void UIView::Render(sf::RenderWindow& _window)
 	for (const auto& bit : values_)
 		bit();
 
-	ImGui::Button("Look at this pretty button");
 	ImGui::End();
 
 	ImGui::SFML::Render(_window);

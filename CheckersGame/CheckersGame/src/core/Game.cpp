@@ -2,6 +2,7 @@
 #include <imgui.h>
 #include <imgui-SFML.h>
 #include "../statistics/Test.h"
+#include "Config.h"
 
 Game::Game()
 {
@@ -37,7 +38,10 @@ void Game::Load()
     model_.Init();
     view_.Load();
 
-    Test::Run(50, 32);
+    if (Config::GAME_MODE == Config::Mode::Mass_Simulation)
+    {
+        Test::Run();
+    }
 }
 
 void Game::Run()
@@ -59,11 +63,11 @@ void Game::HandleInput()
             window_.close();
 
         // Only play when it is the player's turn
-        //if (model_.GetState().player_ == Player::White)
-            //p_control_.HandleEvent(*event, window_, model_);
-            //r_control_.MakeMove(model_);
-
-        
+        if (Config::GAME_MODE == Config::Mode::Manual)
+        {
+            if (model_.GetState().player_ == Player::White)
+                p_control_.HandleEvent(*event, window_, model_);
+        }
     }
 }
 
@@ -75,20 +79,25 @@ void Game::Update()
 
     ui_.Update(window_, dt);
 
-    //if (model_.GetWinner() != Winner::None)
-    //{
-    //    model_.Init(); 
-    //    model_.GetTotalRuns()++;
-    //}
+    if (Config::GAME_MODE != Config::Mode::Mass_Simulation)
+    {
+        if (model_.GetWinner() != Winner::None)
+        {
+            model_.Init();
+            model_.GetTotalRuns()++;
+        }
+    }
 
-    //// Only play when it is the player's turn
-    //if (model_.GetState().player_ == Player::White)
-    //    r_control_.MakeMove(model_);
-    ////p_control_.HandleEvent(*event, window_, model_);
+    if (Config::GAME_MODE == Config::Mode::Displayed_Play)
+    {
+        // Only play when it is the player's turn
+        if (model_.GetState().player_ == Player::White)
+            r_control_.MakeMove(model_);
+        //p_control_.HandleEvent(*event, window_, model_);
+    }
 
-    //if (model_.GetState().player_ == Player::Black)
-    //    ai_control_.MakeMove(model_);
-
+    if (model_.GetState().player_ == Player::Black)
+        ai_control_.MakeMove(model_);
 }
 
 void Game::Render()

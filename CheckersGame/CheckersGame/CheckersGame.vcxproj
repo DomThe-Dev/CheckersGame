@@ -190,6 +190,7 @@
     <ClInclude Include="src\controller\RandomController.h" />
     <ClInclude Include="src\controller\AIController.h" />
     <ClInclude Include="src\controller\PlayerController.h" />
+    <ClInclude Include="src\core\Config.h" />
     <ClInclude Include="src\utils\Common.h" />
     <ClInclude Include="src\utils\Rules.h" />
     <ClInclude Include="src\utils\RandomGen.h" />

@@ -3,6 +3,7 @@
 #include <iostream>
 #include <thread>
 #include <atomic>
+#include "../core/Config.h"
 
 Winner Test::PlayGame(CheckersModel& _model, AIController& _ai, RandomController& _ran, int& _moves)
 {
@@ -68,9 +69,9 @@ std::vector<SimConfig> Test::GenConfigs()
 {
 	std::vector<SimConfig> configs;
 
-	for (int runs = 0; runs <= 400; runs += 20)
+	for (int runs = 0; runs <= Config::MAX_RUNS; runs += 20)
 	{
-		for (int sims = 0; sims <= 160; sims += 20)
+		for (int sims = 0; sims <= Config::MAX_SIMS; sims += 20)
 		{
 			int acRuns = 1;
 			int acSims = 1;
@@ -86,7 +87,7 @@ std::vector<SimConfig> Test::GenConfigs()
 	return configs;
 }
 
-void Test::Run(int _games_per_sim, int _threads)
+void Test::Run()
 {
 	auto configs = GenConfigs();
 	std::vector<SimResult> results;
@@ -103,9 +104,9 @@ void Test::Run(int _games_per_sim, int _threads)
 	std::vector<std::thread> threads;
 
 	std::cout << "Num of configs: " << configs.size() << "\n";
-	std::cout << "Threads being used: " << _threads << "\n";
+	std::cout << "Threads being used: " << Config::THREAD_COUNT << "\n";
 
-	for (int i = 0; i < _threads; i++)
+	for (int i = 0; i < Config::THREAD_COUNT; i++)
 	{
 		threads.emplace_back([&]()
 			{
@@ -116,7 +117,7 @@ void Test::Run(int _games_per_sim, int _threads)
 						break;
 
 					const SimConfig& config = configs[job_index];
-					SimResult result = RunSim(config.max_runs, config.max_sims, _games_per_sim);
+					SimResult result = RunSim(config.max_runs, config.max_sims, Config::GAMES_PER_SIM);
 
 					results[job_index] = result;
 					int completed = completed_sims.fetch_add(1);
@@ -137,7 +138,7 @@ void Test::Run(int _games_per_sim, int _threads)
 
 void Test::SaveResultsToFile(std::vector<SimResult>& _results)
 {
-	std::ofstream file("example.csv");
+	std::ofstream file("GameResults.csv");
 
 	if (!file.is_open())
 	{

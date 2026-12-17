@@ -40,7 +40,7 @@ namespace Test
 	SimResult RunSim(int _max_runs, int _max_sims, int _games);
 	std::vector<SimConfig> GenConfigs();
 
-	void Run(int _games_per_sim, int _threads);
+	void Run();
 
 	void SaveResultsToFile(std::vector<SimResult>& _results);
 };

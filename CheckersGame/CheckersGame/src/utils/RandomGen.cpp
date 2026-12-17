@@ -1,11 +1,12 @@
 #include "RandomGen.h"
+#include "../core/Config.h"
 
 RandomGen::RandomGen()
 {
 	std::srand(std::time(0));
 
-	if (SEED_ != 0)
-		std::srand(SEED_);
+	if (Config::SEED != 0)
+		std::srand(Config::SEED);
 }
 
 RandomGen& RandomGen::GetInstance()

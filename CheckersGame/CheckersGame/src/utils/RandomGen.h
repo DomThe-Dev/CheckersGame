@@ -12,7 +12,4 @@ public:
 
 	// Goes from 0 to max - 1
 	int Random(int _max);
-
-private:
-	const int SEED_ = 0; // 0 for a proper game, with random results. Any other value for debugging purposes.
 };
