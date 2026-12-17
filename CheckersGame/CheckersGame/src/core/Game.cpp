@@ -37,7 +37,7 @@ void Game::Load()
     model_.Init();
     view_.Load();
 
-    Test::Run(150, 32);
+    Test::Run(50, 32);
 }
 
 void Game::Run()

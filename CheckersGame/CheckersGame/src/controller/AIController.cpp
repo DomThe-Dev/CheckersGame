@@ -122,7 +122,75 @@ Winner AIController::Simulate(const GameState& _starting_state)
 			return Winner::Black; // Player's turn, so player no moves, meaning player lost
 		}
 
-		int move_number = RandomGen::GetInstance().Random(static_cast<int>(legal_moves.size()));
+		int move_number = 0;
+
+		if (sim.player_ == Player::Black)
+		{
+			//
+			// Keep back row not moving
+			// Centre 4 pieces important
+			// Kings important
+			//
+
+			std::vector<int> scores;
+			int best_move_score = 0; // the index of the move
+			for (int j = 0; j < legal_moves.size(); j++)
+			{
+				int score = 100;
+
+				auto starting_pos = legal_moves[j].path_.front();
+				Piece moving_piece = Util::GetPieceAt(sim.board_, starting_pos);
+				auto end_position = legal_moves[j].path_.back();
+
+				// Check if end point is a promotion
+				if (end_position.row_ == Util::PromotionRow(Player::Black) && !Util::IsKing(moving_piece))
+					score += 50;
+
+				// Check if piece will be going to the center position
+				if (end_position.row_ == 3 && end_position.col_ == 3 ||
+					end_position.row_ == 3 && end_position.col_ == 4 ||
+					end_position.row_ == 4 && end_position.col_ == 3 ||
+					end_position.row_ == 4 && end_position.col_ == 4)
+					score += 10;
+
+				// Check if piece will be leaving the starting position
+				if (starting_pos.row_ == 3 && starting_pos.col_ == 3 ||
+					starting_pos.row_ == 3 && starting_pos.col_ == 4 ||
+					starting_pos.row_ == 4 && starting_pos.col_ == 3 ||
+					starting_pos.row_ == 4 && starting_pos.col_ == 4)
+					score -= 10;
+
+				// If in the back row, try not to move
+				if (starting_pos.row_ == 0)
+					score -= 10;
+
+				// If capturing a king, very good
+				for (auto& captured_square : legal_moves[j].captured_Piece_)
+				{
+					if (Util::IsKing(Util::GetPieceAt(sim.board_, captured_square)))
+						score += 70;
+					else
+						score += 30;
+				}
+
+				// Store the scores now
+				if (score >= best_move_score)
+				{
+					move_number = j;
+					best_move_score = score;
+				}
+			}
+			// No meaningful moves, so just pick a random one
+			if (move_number == 0)
+			{
+				move_number = RandomGen::GetInstance().Random(static_cast<int>(legal_moves.size()));
+			}
+		}
+		else
+		{
+			move_number = RandomGen::GetInstance().Random(static_cast<int>(legal_moves.size()));
+		}
+
 		sim = Rules::MakeMove(sim, legal_moves[move_number]);
 	}
 

@@ -28,8 +28,8 @@ Player Util::GetOpponent(const Player& _p)
 {
 	if (_p == Player::Black)
 		return Player::White;
-	if (_p == Player::White)
-		return Player::Black;
+
+	return Player::Black;
 }
 
 int Util::GetForwardDir(const Player& _p)
@@ -56,8 +56,8 @@ bool Util::IsOwnPiece(const Piece& _piece, const Player& _self)
 {
 	if (_self == Player::Black)
 		return IsBlack(_piece);
-	else
-		return IsWhite(_piece);
+
+	return IsWhite(_piece);
 }
 
 bool Util::IsOppPiece(const Piece& _piece, const Player& _self)

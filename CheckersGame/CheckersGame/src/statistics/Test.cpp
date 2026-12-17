@@ -68,9 +68,9 @@ std::vector<SimConfig> Test::GenConfigs()
 {
 	std::vector<SimConfig> configs;
 
-	for (int runs = 0; runs <= 500; runs += 10)
+	for (int runs = 0; runs <= 400; runs += 20)
 	{
-		for (int sims = 0; sims <= 200; sims += 10)
+		for (int sims = 0; sims <= 160; sims += 20)
 		{
 			int acRuns = 1;
 			int acSims = 1;
