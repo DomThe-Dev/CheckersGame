@@ -146,19 +146,21 @@ Winner AIController::Simulate(const GameState& _starting_state)
 				if (end_position.row_ == Util::PromotionRow(Player::Black) && !Util::IsKing(moving_piece))
 					score += 50;
 
-				// Check if piece will be going to the center position
-				if (end_position.row_ == 3 && end_position.col_ == 3 ||
-					end_position.row_ == 3 && end_position.col_ == 4 ||
-					end_position.row_ == 4 && end_position.col_ == 3 ||
-					end_position.row_ == 4 && end_position.col_ == 4)
-					score += 10;
+				// Check if piece will be going to the centre position
+				if (end_position.row_ == 3)
+					if (end_position.col_ == 2 || end_position.col_ == 4)
+						score += 10;
+				if (end_position.row_ == 4)
+					if (end_position.col_ == 3 || end_position.col_ == 5)
+						score += 10;
 
-				// Check if piece will be leaving the starting position
-				if (starting_pos.row_ == 3 && starting_pos.col_ == 3 ||
-					starting_pos.row_ == 3 && starting_pos.col_ == 4 ||
-					starting_pos.row_ == 4 && starting_pos.col_ == 3 ||
-					starting_pos.row_ == 4 && starting_pos.col_ == 4)
-					score -= 10;
+				// Check if piece will be leaving the centre position
+				if (starting_pos.row_ == 3)
+					if (starting_pos.col_ == 2 || starting_pos.col_ == 4)
+						score -= 10;
+				if (starting_pos.row_ == 4)
+					if (starting_pos.col_ == 3 || starting_pos.col_ == 5)
+						score -= 10;
 
 				// If in the back row, try not to move
 				if (starting_pos.row_ == 0)
@@ -180,8 +182,9 @@ Winner AIController::Simulate(const GameState& _starting_state)
 					best_move_score = score;
 				}
 			}
+
 			// No meaningful moves, so just pick a random one
-			if (move_number == 0)
+			if (best_move_score == 100)
 			{
 				move_number = RandomGen::GetInstance().Random(static_cast<int>(legal_moves.size()));
 			}
